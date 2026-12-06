@@ -849,5 +849,7 @@ in {
     # cargo
     # rustc
     # python3
+
+    nautilus
   ];
 }
