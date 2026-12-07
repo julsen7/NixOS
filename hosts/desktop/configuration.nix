@@ -35,7 +35,12 @@
 
   # NETWORKING
   networking.hostName = "desktop";
-  networking.networkmanager.enable = true;
+  networking.networkmanager = {
+    enable = true;
+    plugins = with pkgs; [
+      networkmanager-openconnect
+    ];
+  };
   services.openssh.enable = true;
 
   # HARDWARE
