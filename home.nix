@@ -861,6 +861,5 @@ in {
     caja
     yazi
     ranger
-    midnight-commander
   ];
 }
