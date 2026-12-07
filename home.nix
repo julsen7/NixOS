@@ -851,15 +851,6 @@ in {
     # python3
 
     hwinfo
-
-    kdePackages.dolphin
-    nemo
-    krusader
-    nautilus
-    thunar
-    pcmanfm
-    caja
-    yazi
-    ranger
+    gvfs-smb
   ];
 }
