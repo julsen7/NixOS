@@ -118,7 +118,7 @@
 
   services.gvfs = {
     enable = true;
-    package = pkgs.gvfs;
+    package = lib.mkForce pkgs.gvfs;
   };
 
   services.avahi = {
