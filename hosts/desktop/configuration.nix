@@ -116,6 +116,16 @@
   };
   programs.gamescope.enable = true;
 
+  services.gvfs = {
+    enable = true;
+    package = pkgs.gvfs;
+  };
+
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+  };
+
   # FONTS
   fonts = {
     enableDefaultPackages = true;

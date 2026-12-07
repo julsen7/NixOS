@@ -851,6 +851,5 @@ in {
     # python3
 
     hwinfo
-    gvfs-smb
   ];
 }
