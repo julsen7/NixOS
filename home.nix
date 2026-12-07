@@ -852,7 +852,7 @@ in {
 
     hwinfo
 
-    dolphin
+    kdePackages.dolphin
     nemo
     krusader
     nautilus
