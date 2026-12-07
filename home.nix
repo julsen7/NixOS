@@ -22,7 +22,7 @@ in {
     enable = true;
     platformTheme.name = "gtk3";
   };
-
+ 
   home.pointerCursor = {
     enable = true;
     package = pkgs.bibata-cursors;
@@ -850,6 +850,17 @@ in {
     # rustc
     # python3
 
+    hwinfo
+
+    dolphin
+    nemo
+    krusader
     nautilus
+    thunar
+    pcmanfm
+    caja
+    yazi
+    ranger
+    midnight-commander
   ];
 }
