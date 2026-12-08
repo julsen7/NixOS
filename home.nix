@@ -12,8 +12,8 @@ in {
     enable = true;
     theme.name = "Adwaita-dark";
     theme.package = pkgs.gnome-themes-extra;
-    iconTheme.name = "Adwaita";
-    iconTheme.package = pkgs.adwaita-icon-theme;
+    iconTheme.name = "Papirus-Dark"; # "Adwaita"
+    iconTheme.package = pkgs.papirus-icon-theme; # pkgs.adwaita-icon-theme
     gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
     gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;
   };
@@ -209,6 +209,15 @@ in {
     initContent = ''
       bindkey '^[[3~' delete-char
       fastfetch
+
+      rwth-vpn() {
+        sudo openconnect \
+          --user="xu717703" \
+          --authgroup="RWTH-VPN (Full Tunnel)" \
+          --background \
+          vpn.rwth-aachen.de
+      }
+      alias rwth-vpn-off='sudo pkill -SIGINT openconnect'
     '';
   };
 

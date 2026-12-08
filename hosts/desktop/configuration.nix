@@ -35,12 +35,7 @@
 
   # NETWORKING
   networking.hostName = "desktop";
-  networking.networkmanager = {
-    enable = true;
-    plugins = with pkgs; [
-      networkmanager-openconnect
-    ];
-  };
+  networking.networkmanager.enable = true;
   services.gvfs = {
     enable = true;
     package = lib.mkForce pkgs.gnome.gvfs;
