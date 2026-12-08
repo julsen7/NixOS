@@ -11,17 +11,13 @@ in {
   gtk = {
     enable = true;
     theme.name = "Arc-Dark"; # "Adwaita-dark"
-    theme.package = pkgs.arc-theme; # gnome-themes-extra
-    iconTheme.name = "Papirus-Dark"; # "Adwaita"
+    theme.package = pkgs.yaru; # gnome-themes-extra
+    iconTheme.name = "Yaru"; # "Adwaita"
     iconTheme.package = pkgs.papirus-icon-theme; # pkgs.adwaita-icon-theme
     gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
     gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;
   };
-  dconf.settings."org/gnome/desktop/interface" = {
-    color-scheme = "prefer-dark";
-    gtk-theme = "Arc-Dark";
-    icon-theme = "Papirus-Dark";
-  };
+  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
   qt = {
     enable = true;
     platformTheme.name = "gtk3";
