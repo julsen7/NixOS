@@ -102,6 +102,8 @@
     sddm = {
       enable = true;
       wayland.enable = true;
+      theme = "sddm-astronaut-theme";
+      extraPackages = [ pkgs.sddm-astronaut ];
     };
     defaultSession = "hyprland-uwsm";
     # autoLogin.enable = true;
