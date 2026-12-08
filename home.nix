@@ -10,10 +10,10 @@ in {
   # THEME & CURSOR
   gtk = {
     enable = true;
+    theme.package = pkgs.gnome-themes-extra; # pkgs.gnome-themes-extra
     theme.name = "Graphite"; # "Adwaita-dark"
-    theme.package = pkgs.graphite; # gnome-themes-extra
-    iconTheme.name = "Papirus-Dark"; # "Adwaita"
     iconTheme.package = pkgs.papirus-icon-theme; # pkgs.adwaita-icon-theme
+    iconTheme.name = "Papirus-Dark"; # "Adwaita"
     gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
     gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;
   };
@@ -862,5 +862,7 @@ in {
     # python3
 
     hwinfo
+    nautilus
+    wireshark
   ];
 }
