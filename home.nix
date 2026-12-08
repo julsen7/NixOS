@@ -36,7 +36,6 @@ in {
   # SYSTEM
   xdg.enable = true;
   xdg.configFile = {
-    "quickshell".source = ./assets/quickshell;
     "obs-studio/basic".source = ./assets/obs-studio/basic;
     "obs-studio/user.ini".source = ./assets/obs-studio/user.ini;
   };
@@ -93,10 +92,8 @@ in {
         hl.workspace_rule({ workspace = tostring(i), monitor = "eDP-1", persistent = true })
       end
 
-      -- Startup 
+      -- Startup
       hl.on("hyprland.start", function()
-        hl.exec_cmd("uwsm app -- quickshell -p /home/julsen/.config/quickshell")
-
         hl.exec_cmd("uwsm app -- discord --start-minimized")
         hl.exec_cmd("uwsm app -- spotify", { workspace = "6 silent" })
 
@@ -179,6 +176,14 @@ in {
       hl.animation({ leaf = "windows", enabled = true, speed = 2, bezier = "easeInOutCubic", style = "slide" })
       hl.animation({ leaf = "workspaces", enabled = true, speed = 2, spring = "rubber", style = "slide" })
     '';
+  };
+
+  programs.quickshell = {
+    enable = true;
+    package = inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    configs.default = ./assets/quickshell;
+    systemd.enable = true;
+    activeConfig = "default";
   };
 
   services.udiskie = {
@@ -810,7 +815,6 @@ in {
   };
 
   home.packages = with pkgs; [
-    inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     thunar
     discord
