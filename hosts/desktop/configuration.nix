@@ -41,6 +41,14 @@
       networkmanager-openconnect
     ];
   };
+  services.gvfs = {
+    enable = true;
+    package = lib.mkForce pkgs.gnome.gvfs;
+  };
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+  };
   services.openssh.enable = true;
 
   # HARDWARE
@@ -120,16 +128,6 @@
     extraCompatPackages = [ pkgs.proton-ge-bin ];
   };
   programs.gamescope.enable = true;
-
-  services.gvfs = {
-    enable = true;
-    package = lib.mkForce pkgs.gvfs;
-  };
-
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-  };
 
   # FONTS
   fonts = {
