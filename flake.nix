@@ -33,7 +33,12 @@
                 useUserPackages = true;
                 backupFileExtension = "backup";
                 extraSpecialArgs = { inherit inputs; };
-                users.julsen = import ./home.nix;
+                users.julsen = {
+                  imports = [
+                    ./home.nix 
+                    inputs.spicetify-nix.homeManagerModules.spicetify
+                  ];
+                };
               };
             }
           ];
