@@ -8,8 +8,8 @@ in {
   # THEME & CURSOR
   gtk = {
     enable = true;
-    theme.package = pkgs.graphite-gtk-theme.override { tweaks = [ "black" ]; }; # pkgs.gnome-themes-extra
-    theme.name = "Graphite-Dark"; # "Adwaita-dark"
+    theme.package = pkgs.graphite-gtk-theme.override { tweaks = [ "black" ]; };
+    theme.name = "Graphite-Dark";
     iconTheme.package = pkgs.adwaita-icon-theme;
     iconTheme.name = "Adwaita";
     gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
