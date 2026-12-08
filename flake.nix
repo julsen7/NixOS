@@ -10,7 +10,7 @@
     };
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake";
+      url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
