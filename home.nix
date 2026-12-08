@@ -12,7 +12,6 @@ in {
     enable = true;
     theme.package = pkgs.graphite-gtk-theme.override {
       # colorVariants = [ "dark" ];
-      # Optional tweaks, e.g.:
       # tweaks = [ "black" "rimless" ];
     }; # pkgs.gnome-themes-extra
     theme.name = "Graphite"; # "Adwaita-dark"
