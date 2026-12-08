@@ -180,7 +180,6 @@ in {
 
   programs.quickshell = {
     enable = true;
-    package = inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default;
     configs.default = ./assets/quickshell;
     systemd.enable = true;
     activeConfig = "default";
