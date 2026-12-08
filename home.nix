@@ -11,8 +11,8 @@ in {
   gtk = {
     enable = true;
     theme.package = pkgs.graphite-gtk-theme.override {
-      # colorVariants = [ "dark" ];
-      tweaks = [ "rimless" ];
+      colorVariants = [ "dark" ];
+      # tweaks = [ "black" ];
     }; # pkgs.gnome-themes-extra
     theme.name = "Graphite-Dark"; # "Adwaita-dark"
     iconTheme.package = pkgs.adwaita-icon-theme;
