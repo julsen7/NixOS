@@ -35,7 +35,26 @@
 
   # NETWORKING
   networking.hostName = "desktop";
-  networking.networkmanager.enable = true;
+  networking.networkmanager = {
+    enable = true;
+    plugins = [ pkgs.networkmanager-openconnect ];
+    ensureProfiles.profiles."rwth-vpn" = {
+      connection = {
+        id = "rwth-vpn";
+        type = "vpn";
+        autoconnect = false;
+      };
+      vpn = {
+        service-type = "org.freedesktop.NetworkManager.openconnect";
+        gateway = "vpn.rwth-aachen.de";
+        user = "xu717703";
+        authgroup = "RWTH-VPN (Full Tunnel)";
+        protocol = "anyconnect";
+      };
+      ipv4.method = "auto";
+      ipv6.method = "auto";
+    };
+  };
   services.gvfs = {
     enable = true;
     package = lib.mkForce pkgs.gnome.gvfs;

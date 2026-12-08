@@ -207,16 +207,11 @@ in {
     initContent = ''
       bindkey '^[[3~' delete-char
       fastfetch
-
-      rwth-vpn() {
-        sudo openconnect \
-          --user="xu717703" \
-          --authgroup="RWTH-VPN (Full Tunnel)" \
-          --background \
-          vpn.rwth-aachen.de
-      }
-      alias rwth-vpn-off='sudo pkill -SIGINT openconnect'
     '';
+    shellAliases = {
+      rwth-vpn = "nmcli connection up rwth-vpn --ask";
+      rwth-vpn-off = "nmcli connection down rwth-vpn";
+    };
   };
 
   programs.eza = {
@@ -839,7 +834,6 @@ in {
     wiremix
     bluetui
     _7zz
-    openconnect
     remmina
     hyprshot
     hyprpicker
@@ -860,7 +854,6 @@ in {
     # python3
 
     hwinfo
-    nautilus
     wireshark
   ];
 }
