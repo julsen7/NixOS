@@ -13,6 +13,10 @@
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    silentSDDM = {
+      url = "github:uiriansan/SilentSDDM";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ { nixpkgs, home-manager, ... }: 
@@ -26,6 +30,7 @@
           specialArgs = { inherit inputs; };
           modules = [
             ./hosts/${hostname}/configuration.nix
+            inputs.silentSDDM.nixosModules.default
             home-manager.nixosModules.home-manager
             {
               home-manager = {
