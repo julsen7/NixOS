@@ -3,13 +3,28 @@
 ## BUGS & FEATURES
 
 - prism launcher: profile (+ image)
-- sddm (look and autologin without keyring)
-- QuickShell (dunst, snappy-switcher)
 
-## MISSING PACKAGES
+## QuickShell
 
-- git clone <https://github.com/JafarAkhondali/acer-predator-turbo-and-rgb-keyboard-linux-module>
-- cd "acer-predator-turbo-and-rgb-keyboard-linux-module"
-- chmod +x ./*.sh
-- sudo ./install.sh
-- ./facer_rgb.py -m 3
+- dunst
+- snappy-switcher
+- settings
+- Settings-App
+  - Network:
+    - ethernet (local ip anzeigen) und deaktivierbar machen
+    - mögliche wlans inklusive verbinden
+    - andere sicherheits anforderungen (wie eduroam)
+    - statistik
+  - Bluetooth
+    - liste an geräten (disconnect und unpair)
+    - neues gerät suchen (per mac adresse)
+  - Audio
+    - Output regler und geräte darunter (default als marker) mit mute-button
+    - input regler und geräte darunter (default als marker) mit mute-button
+  - Battery
+    - grafik für verlauf
+    - status (eingesteckt, lädt nicht, nur noch wenig)
+- BottomMenu: Glitch
+- feste breite dynamicisland
+- wiremix und bluetui
+- easyeffects reparieren (autostart und auswahl von preset)
