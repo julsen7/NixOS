@@ -11,9 +11,9 @@ in {
   gtk = {
     enable = true;
     theme.package = pkgs.gnome-themes-extra; # pkgs.gnome-themes-extra
-    theme.name = "Graphite"; # "Adwaita-dark"
-    iconTheme.package = pkgs.papirus-icon-theme; # pkgs.adwaita-icon-theme
-    iconTheme.name = "Papirus-Dark"; # "Adwaita"
+    theme.name = "Graphite-Dark"; # "Adwaita-dark"
+    iconTheme.package = pkgs.adwaita-icon-theme;
+    iconTheme.name = "Adwaita";
     gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
     gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;
   };
