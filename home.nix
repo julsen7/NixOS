@@ -10,7 +10,7 @@ in {
   # THEME & CURSOR
   gtk = {
     enable = true;
-    package = pkgs.graphite-gtk-theme.override {
+    theme.package = pkgs.graphite-gtk-theme.override {
       colorVariants = [ "dark" ];
       # Optional tweaks, e.g.:
       # tweaks = [ "black" "rimless" ];
