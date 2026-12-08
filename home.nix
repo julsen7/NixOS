@@ -10,8 +10,8 @@ in {
   # THEME & CURSOR
   gtk = {
     enable = true;
-    theme.name = "Yaru"; # "Adwaita-dark"
-    theme.package = pkgs.yaru; # gnome-themes-extra
+    theme.name = "Graphite"; # "Adwaita-dark"
+    theme.package = pkgs.graphite; # gnome-themes-extra
     iconTheme.name = "Papirus-Dark"; # "Adwaita"
     iconTheme.package = pkgs.papirus-icon-theme; # pkgs.adwaita-icon-theme
     gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
