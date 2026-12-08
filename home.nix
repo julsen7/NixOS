@@ -14,7 +14,7 @@ in {
       # colorVariants = [ "dark" ];
       tweaks = [ "black" "rimless" ];
     }; # pkgs.gnome-themes-extra
-    theme.name = "Graphite"; # "Adwaita-dark"
+    theme.name = "Graphite-Dark"; # "Adwaita-dark"
     iconTheme.package = pkgs.adwaita-icon-theme;
     iconTheme.name = "Adwaita";
     gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
