@@ -36,6 +36,14 @@
   # NETWORKING
   networking.hostName = "desktop";
   networking.networkmanager.enable = true;
+  services.gvfs = {
+    enable = true;
+    package = lib.mkForce pkgs.gnome.gvfs;
+  };
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+  };
   services.openssh.enable = true;
 
   # HARDWARE
@@ -91,10 +99,7 @@
   services.mysql.enable = true;
   services.mysql.package = pkgs.mariadb;
   services.displayManager = {
-    sddm = {
-      enable = true;
-      wayland.enable = true;
-    };
+    sddm.wayland.enable = true;
     defaultSession = "hyprland-uwsm";
     # autoLogin.enable = true;
     # autoLogin.user = "julsen";
@@ -103,6 +108,12 @@
   # PROGRAMS
   nixpkgs.config.allowUnfree = true;
   programs.dconf.enable = true;
+  programs.silentSDDM = {
+    enable = true;
+    # Mögliche Themes: "default", "rei", "ken", "silvia", "everforest",
+    # "catppuccin-latte", "catppuccin-frappe", "catppuccin-macchiato", "catppuccin-mocha", "nord"
+    theme = "default";
+  };
   programs.hyprland = {
     enable = true;
     withUWSM = true;
@@ -112,7 +123,18 @@
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
     localNetworkGameTransfers.openFirewall = true;
+    extraCompatPackages = [ pkgs.proton-ge-bin ];
   };
+  programs.gamescope.enable = true;
+  programs.thunar = {
+    enable = true;
+    plugins = with pkgs.pkgs; [
+      thunar-archive-plugin
+      thunar-volman
+      thunar-media-tags-plugin
+    ];
+  };
+  services.tumbler.enable = true;
 
   # FONTS
   fonts = {
