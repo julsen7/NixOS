@@ -1,0 +1,4 @@
+{
+  "bar": { "height": 34, "workspaces": 5 },
+  "notifications": { "timeoutMs": 5000 }
+}

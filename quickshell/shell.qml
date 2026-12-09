@@ -1,0 +1,22 @@
+//@ pragma UseQApplication
+
+import Quickshell
+import qs.modules.bar
+import qs.modules.controlcenter
+import qs.modules.launcher
+import qs.modules.lock
+import qs.modules.notifications
+import qs.modules.osd
+import qs.modules.session
+
+ShellRoot {
+    id: root
+
+    Bar { }
+    ControlCenter { }
+    Launcher { }
+    Notifications { }
+    Osd { }
+    Session { }
+    // Lock { }
+}
