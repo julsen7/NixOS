@@ -134,8 +134,8 @@ in {
       hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
       hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-      hl.bind("SUPER + A", hl.dsp.exec_cmd("uwsm app -- kitty --title=wiremix -e wiremix"))
-      hl.bind("SUPER + X", hl.dsp.exec_cmd("uwsm app -- kitty --title=wiremix -e bluetui"))
+      hl.bind("SUPER + A", hl.dsp.exec_cmd("uwsm app -- pavucontrol"))
+      hl.bind("SUPER + X", hl.dsp.exec_cmd("uwsm app -- kitty --title=bluetui -e bluetui"))
       hl.bind("SUPER + S", hl.dsp.exec_cmd("uwsm app -- hyprshot -m region --clipboard-only"))
       hl.bind("SUPER + P", hl.dsp.exec_cmd("uwsm app -- hyprpicker -a"))
 
@@ -836,11 +836,12 @@ in {
     # jetbrains.pycharm
 
     btop
-    wiremix
-    bluetui
+    nvtopPackages.full
+    pavucontrol
+    blueman
     _7zz
-    remmina
     openconnect
+    remmina
     hyprshot
     hyprpicker
     brightnessctl
@@ -849,7 +850,6 @@ in {
     # hyprflow
     # cliphist
     # wl-clipboard
-    # nvtopPackages.full
     
     jdk25
     # stdenv
