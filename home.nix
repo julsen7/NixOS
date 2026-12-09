@@ -831,12 +831,9 @@ in {
     libreoffice-stable
     audacity
     lmms
-    # jetbrains.idea
-    # jetbrains.clion
-    # jetbrains.pycharm
 
     btop
-    nvtopPackages.full
+    nvtop
     pavucontrol
     blueman
     _7zz
