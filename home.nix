@@ -20,7 +20,7 @@ in {
     enable = true;
     platformTheme.name = "gtk3";
   };
- 
+
   home.pointerCursor = {
     enable = true;
     package = pkgs.bibata-cursors;
