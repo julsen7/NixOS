@@ -13,7 +13,12 @@ Singleton {
     readonly property int spacing: 8
     readonly property int padding: 12
     readonly property int radius: 12
+
+    readonly property int frameWidth: 10
+    readonly property int frameRadius: 20
+
     readonly property string fontFamily: "JetBrainsMono Nerd Font Propo"
     readonly property int fontSize: 13
+
     readonly property int animMs: 150
 }

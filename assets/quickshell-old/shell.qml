@@ -15,9 +15,6 @@ ShellRoot {
 
   // NotificationService { id: notificationService }
 
-  // --- Core ---
-  Background { }
-
   // --- Panels & UI ---
   TopBar { }
   BottomMenu { }
