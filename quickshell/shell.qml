@@ -8,15 +8,17 @@ import qs.modules.lock
 import qs.modules.notifications
 import qs.modules.osd
 import qs.modules.session
+import qs.modules.wallpaper
 
 ShellRoot {
     id: root
 
+    Wallpaper { }
     Bar { }
     ControlCenter { }
     Launcher { }
     Notifications { }
     Osd { }
     Session { }
-    // Lock { }
+    Lock { }
 }
