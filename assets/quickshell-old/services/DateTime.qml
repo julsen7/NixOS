@@ -6,8 +6,6 @@ import Quickshell
 Singleton {
   id: root
 
-  readonly property string time: Qt.formatDateTime(clock.date, "hh:mm")
-
   readonly property var yesterdayDate: {
     let d = new Date(clock.date)
     d.setDate(d.getDate() - 1)
@@ -28,8 +26,4 @@ Singleton {
 
   readonly property string tomorrowDayName: Qt.formatDateTime(tomorrowDate, "ddd")
   readonly property string tomorrowDayNumber: Qt.formatDateTime(tomorrowDate, "d")
-
-  property SystemClock clock: SystemClock {
-    precision: SystemClock.Minutes
-  }
 }

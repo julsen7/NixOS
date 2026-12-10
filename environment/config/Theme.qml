@@ -1,10 +1,11 @@
 pragma Singleton
+
 import QtQuick
 import Quickshell
 
 Singleton {
     readonly property color surface: "#050505"
-    readonly property color surfaceHigh: "#0a0a0b"
+    readonly property color surfaceHigh: "#303030"
     readonly property color text: "#e0e0e0"
     readonly property color subtext: "#888888"
     readonly property color accent: "#24bd5c"

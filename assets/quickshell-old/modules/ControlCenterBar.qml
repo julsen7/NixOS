@@ -5,9 +5,6 @@ import Quickshell
 import Quickshell.Services.SystemTray
 import Quickshell.Widgets
 
-import "../"
-import "../components"
-
 Rectangle {
     id: root
 
@@ -34,51 +31,6 @@ Rectangle {
         anchors.leftMargin: padding / 2
         anchors.rightMargin: padding / 2
         spacing: 20
-
-        // --- SYSTEM TRAY ---
-        RowLayout {
-            spacing: 10
-            Repeater {
-                model: SystemTray.items
-
-                delegate: CustomImage {
-                    id: trayIcon
-                    width: 20
-                    height: 20
-                    source: modelData.icon
-
-                    CustomTooltip {
-                        visible: mouseArea.containsMouse
-                        text: modelData.title !== undefined ? modelData.title : "App"
-                    }
-
-                    QsMenuAnchor {
-                        id: menuAnchor
-                        menu: modelData.menu
-                        anchor.item: parent
-                    }
-
-                    MouseArea {
-                        id: mouseArea
-                        anchors.fill: parent
-                        cursorShape: Qt.PointingHandCursor
-                        acceptedButtons: Qt.LeftButton | Qt.RightButton
-
-                        onClicked: {
-                            (mouse) => {
-                                if (mouse.button === Qt.LeftButton) {
-                                    modelData.activate()
-                                } else if (mouse.button === Qt.RightButton) {
-                                    menuAnchor.open()
-                                } else {
-                                    modelData.contextMenu(mouse.x, mouse.y)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
 
         // --- BLUETOOTH ---
         CustomTopSetting {

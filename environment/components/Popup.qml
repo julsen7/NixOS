@@ -4,7 +4,6 @@ import Quickshell.Wayland
 import qs.config
 import qs.services
 
-// Base window for overlay panels. Escape closes it.
 PanelWindow {
     id: root
 

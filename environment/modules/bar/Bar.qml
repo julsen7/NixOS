@@ -13,26 +13,59 @@ Variants {
 
         screen: modelData
         anchors { top: true; left: true; right: true }
-        implicitHeight: Config.bar.height
-        color: Theme.surface
+        implicitHeight: 240
+        exclusiveZone: Config.bar.height
+        color: "transparent"
 
-        Workspaces {
-            anchors.left: parent.left
-            anchors.leftMargin: Theme.spacing
-            anchors.verticalCenter: parent.verticalCenter
+        mask: Region {
+            item: leftTab
+            Region { item: island }
+            Region { item: rightTab }
         }
 
-        Clock { anchors.centerIn: parent }
+        SlideTab {
+            id: leftTab
+            anchors.left: parent.left
+            edge: Qt.LeftEdge
 
-        RowLayout {
+            Workspaces { screen: window.modelData }
+            Volume {}
+        }
+
+        Island {
+            id: island
+            anchors.horizontalCenter: parent.horizontalCenter
+
+            // Hier später Media, Kalender und Wetter einsetzen
+            Clock { format: "dddd, dd. MMMM  HH:mm" }
+        }
+
+        SlideTab {
+            id: rightTab
             anchors.right: parent.right
-            anchors.rightMargin: Theme.spacing
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: Theme.spacing
+            edge: Qt.RightEdge
 
             Tray {}
-            Volume {}
             Battery {}
         }
+
+        // Workspaces {
+        //     anchors.left: parent.left
+        //     anchors.leftMargin: Theme.spacing
+        //     anchors.verticalCenter: parent.verticalCenter
+        // }
+
+        // Clock { anchors.centerIn: parent }
+
+        // RowLayout {
+        //     anchors.right: parent.right
+        //     anchors.rightMargin: Theme.spacing
+        //     anchors.verticalCenter: parent.verticalCenter
+        //     spacing: Theme.spacing
+
+        //     Tray {}
+        //     Volume {}
+        //     Battery {}
+        // }
     }
 }

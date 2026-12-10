@@ -1,7 +1,6 @@
 import QtQuick
 import qs.config
 
-// Horizontal level bar. Click or drag to request a new value (0..1).
 Rectangle {
     id: root
 

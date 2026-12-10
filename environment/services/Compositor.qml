@@ -16,4 +16,8 @@ Singleton {
     function logout(): void {
         Hyprland.dispatch(Hyprland.usingLua ? "hl.dsp.exit()" : "exit");
     }
+
+    function workspacesFor(screen: var): var {
+        return Hyprland.workspaces.values.filter(w => w.id > 0 && w.monitor?.name === screen.name);
+    }
 }

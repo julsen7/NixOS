@@ -14,14 +14,14 @@ Variants {
 
         screen: modelData
         anchors { top: true; bottom: true; left: true; right: true }
-        exclusionMode: ExclusionMode.Normal
+        exclusionMode: ExclusionMode.Ignore
         WlrLayershell.layer: WlrLayer.Background
         color: Theme.surface
 
         ClippingRectangle {
             anchors.fill: parent
             anchors.margins: Theme.frameWidth
-            radius: Theme.radius
+            radius: Theme.frameRadius
             color: "transparent"
 
             Image {
