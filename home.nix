@@ -165,7 +165,7 @@ in {
 
   programs.quickshell = {
     enable = true;
-    configs.default = ./quickshell;
+    configs.default = ./environment;
     systemd.enable = true;
     activeConfig = "default";
   };
