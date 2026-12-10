@@ -137,7 +137,7 @@ in {
       hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
       hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-      hl.bind("SUPER + ENTER", hl.dsp.exec_cmd("uwsm app -- kitty"))
+      hl.bind("SUPER + RETURN", hl.dsp.exec_cmd("uwsm app -- kitty"))
       hl.bind("SUPER + S", hl.dsp.exec_cmd("uwsm app -- hyprshot -m region --clipboard-only"))
       hl.bind("SUPER + P", hl.dsp.exec_cmd("uwsm app -- hyprpicker -a"))
       hl.bind("SUPER + E", hl.dsp.exec_cmd("uwsm app -- thunar"))
