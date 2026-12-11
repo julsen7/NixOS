@@ -7,16 +7,12 @@
 import QtQuick
 import Quickshell
 
-import "modules"
-import "services"
-
 ShellRoot {
   id: root
 
   // NotificationService { id: notificationService }
 
   // --- Panels & UI ---
-  TopBar { }
   BottomMenu { }
   SettingsApp { }
   LockScreen { }

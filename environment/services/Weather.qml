@@ -1,0 +1,84 @@
+pragma Singleton
+
+import QtQuick
+import Quickshell
+import qs.config
+
+// Data from open-meteo.com. Location is set in Config.qml.
+Singleton {
+    id: root
+
+    property bool loaded: false
+    property string description: "Wetter lädt..."
+    property string icon: "󰖐"
+    property string temp: "--°C"
+    property string sunrise: "--:--"
+    property string sunset: "--:--"
+
+    function reload(): void {
+        const url = "https://api.open-meteo.com/v1/forecast"
+            + "?latitude=" + Config.weather.latitude
+            + "&longitude=" + Config.weather.longitude
+            + "&current=temperature_2m,is_day,weather_code"
+            + "&daily=sunrise,sunset&timezone=auto&forecast_days=1";
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", url);
+        xhr.onreadystatechange = () => {
+            if (xhr.readyState !== XMLHttpRequest.DONE || xhr.status !== 200)
+                return;
+            const json = JSON.parse(xhr.responseText);
+            const info = root.getWeatherInfo(json.current.weather_code, json.current.is_day === 1);
+            root.icon = info.icon;
+            root.description = info.text;
+            root.temp = Math.round(json.current.temperature_2m) + "°C";
+            root.sunrise = json.daily.sunrise[0].split("T")[1];
+            root.sunset = json.daily.sunset[0].split("T")[1];
+            root.loaded = true;
+        };
+        xhr.send();
+    }
+
+    // Retries every minute until the first success (network may be late at login).
+    Timer {
+        interval: root.loaded ? 1800000 : 60000
+        running: true
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: root.reload()
+    }
+
+    function getWeatherInfo(code, isDay) {
+        var c = String(code);
+        switch(c) {
+            case "0": return { icon: isDay ? "󰖙" : "󰖔", text: "Klar" };
+            case "1": return { icon: isDay ? "󰖕" : "󰼱", text: "Überwiegend klar" };
+            case "2": return { icon: "󰖐", text: "Teilweise bewölkt" };
+            case "3": return { icon: "󰅟", text: "Bedeckt" };
+            case "45":
+            case "48": return { icon: "󰖑", text: "Nebel" };
+            case "51":
+            case "53":
+            case "55": return { icon: "󰖗", text: "Sprühregen" };
+            case "56":
+            case "57": return { icon: "󰙿", text: "Gefrierender Sprühregen" };
+            case "61": return { icon: "󰖖", text: "Leichter Regen" };
+            case "63": return { icon: "󰖖", text: "Regen" };
+            case "65": return { icon: "󰖖", text: "Starker Regen" };
+            case "66":
+            case "67": return { icon: "󰙿", text: "Gefrierender Regen" };
+            case "71": return { icon: "󰼶", text: "Leichter Schneefall" };
+            case "73": return { icon: "󰼶", text: "Schneefall" };
+            case "75": return { icon: "󰼶", text: "Starker Schneefall" };
+            case "77": return { icon: "󰼶", text: "Schneegriesel" };
+            case "80":
+            case "81":
+            case "82": return { icon: "󰖖", text: "Regenschauer" };
+            case "85":
+            case "86": return { icon: "󰼶", text: "Schneeschauer" };
+            case "95": return { icon: "󰙾", text: "Gewitter" };
+            case "96":
+            case "99": return { icon: "󰙾", text: "Gewitter mit Hagel" };
+            default:   return { icon: "󰖐", text: "Unbekannt" };
+        }
+    }
+}
