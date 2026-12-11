@@ -45,7 +45,9 @@ in {
     categories = [ "AudioVideo" "Recorder" ];
     terminal = false;
   };
-  home.file."wallpaper".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/NixOS/wallpaper";
+  home.file = {
+    "wallpaper".source = ./wallpaper;
+  };
   services.hyprpolkitagent.enable = true;
 
   # PACKAGES
@@ -122,7 +124,6 @@ in {
 
       -- Keybinds
       hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("qs -c default ipc call panels toggle launcher"))
-      hl.bind("SUPER + A", hl.dsp.exec_cmd("qs -c default ipc call panels toggle controlCenter"))
       hl.bind("SUPER + X", hl.dsp.exec_cmd("qs -c default ipc call panels toggle session"))
       hl.bind("ALT + Tab", hl.dsp.global("quickshell:switcherNext"))
       hl.bind("ALT + SHIFT + Tab", hl.dsp.global("quickshell:switcherPrev"))

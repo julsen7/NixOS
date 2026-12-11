@@ -7,10 +7,9 @@ Singleton {
     id: root
 
     property bool launcher: false
-    property bool controlCenter: false
     property bool session: false
     property bool locked: false
-    property bool settings: false       // normal window, not closed by closeAll()
+    property bool settings: false
     property int settingsTab: 0
 
     function openSettings(tab: int): void {
@@ -24,8 +23,6 @@ Singleton {
             settings = !settings;
             return;
         }
-        if (!["launcher", "controlCenter", "session"].includes(name))
-            return;
         const open = !root[name];
         closeAll();
         root[name] = open;
@@ -33,7 +30,6 @@ Singleton {
 
     function closeAll(): void {
         launcher = false;
-        controlCenter = false;
         session = false;
     }
 
