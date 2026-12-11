@@ -68,10 +68,35 @@ RowLayout {
         Layout.margins: 20
         spacing: 20
 
-        StyledText {
-            text: root.tabs[Visibility.settingsTab].title
-            font.pixelSize: 26
-            font.bold: true
+        RowLayout {
+            Layout.fillWidth: true
+
+            StyledText {
+                Layout.fillWidth: true
+                text: root.tabs[Visibility.settingsTab].title
+                font.pixelSize: 26
+                font.bold: true
+            }
+            Rectangle {
+                implicitWidth: 34
+                implicitHeight: 34
+                radius: 17
+                color: closeArea.containsMouse ? Theme.error : Theme.surfaceHigh
+
+                StyledText {
+                    anchors.centerIn: parent
+                    text: "✕"
+                    color: closeArea.containsMouse ? Theme.surface : Theme.text
+                    font.pixelSize: 16
+                }
+                MouseArea {
+                    id: closeArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: Visibility.settings = false
+                }
+            }
         }
 
         StackLayout {
@@ -81,9 +106,9 @@ RowLayout {
 
             NetworkPage {}
             BluetoothPage {}
-            Item {}     // Audio
-            Item {}     // Battery
-            Item {}     // Storage
+            AudioPage {}
+            BatteryPage {}
+            StoragePage {}
         }
     }
 }

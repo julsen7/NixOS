@@ -24,6 +24,10 @@ SettingsGroup {
         return [QN.WifiSecurityType.WpaPsk, QN.WifiSecurityType.Wpa2Psk, QN.WifiSecurityType.Sae].includes(net.security);
     }
 
+    function isEnterprise(net: var): bool {
+        return [QN.WifiSecurityType.WpaEap, QN.WifiSecurityType.Wpa2Eap].includes(net.security);
+    }
+
     function activate(net: var): void {
         error = "";
         prompt = null;
@@ -31,10 +35,10 @@ SettingsGroup {
             net.disconnect();
         else if (net.known || net.security === QN.WifiSecurityType.Open || net.security === QN.WifiSecurityType.Owe)
             net.connect();
-        else if (supportsPassword(net))
+        else if (supportsPassword(net) || isEnterprise(net))
             prompt = net;
         else
-            error = "Diese Verschlüsselung (z. B. Enterprise) bitte mit nmtui einrichten.";
+            error = "Diese Verschlüsselung bitte mit nmtui einrichten.";
     }
 
     // Scan only while the page is shown.
@@ -64,6 +68,14 @@ SettingsGroup {
         visible: root.error !== ""
         text: root.error
         color: Theme.error
+    }
+
+    StyledText {
+        visible: Eap.message !== ""
+        Layout.fillWidth: true
+        text: Eap.message
+        color: Eap.failed ? Theme.error : Theme.subtext
+        wrapMode: Text.Wrap
     }
 
     Repeater {
@@ -111,7 +123,7 @@ SettingsGroup {
             }
 
             RowLayout {
-                visible: root.prompt === row.modelData
+                visible: root.prompt === row.modelData && !root.isEnterprise(row.modelData)
                 onVisibleChanged: if (visible) password.focusInput()
 
                 function submit(): void {
@@ -133,6 +145,16 @@ SettingsGroup {
                 }
                 SettingsButton { text: "OK"; onClicked: parent.submit() }
                 SettingsButton { text: "Abbrechen"; onClicked: root.prompt = null }
+            }
+
+            Loader {
+                Layout.fillWidth: true
+                active: root.prompt === row.modelData && root.isEnterprise(row.modelData)
+                visible: active
+                sourceComponent: EnterpriseForm {
+                    ssid: row.modelData.name
+                    onDone: root.prompt = null
+                }
             }
         }
     }

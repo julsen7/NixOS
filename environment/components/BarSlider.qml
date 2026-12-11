@@ -7,6 +7,7 @@ Slider {
     id: root
 
     property string icon: ""
+    property color trackColor: Theme.surfaceHigh
     signal rightClicked()
 
     implicitWidth: 150
@@ -21,7 +22,7 @@ Slider {
         width: root.availableWidth
         height: 18
         radius: height / 2
-        color: Theme.surfaceHigh
+        color: root.trackColor
 
         Rectangle {
             width: root.visualPosition * parent.width
