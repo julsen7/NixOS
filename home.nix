@@ -836,32 +836,53 @@ in {
     libreoffice-stable
     audacity
     lmms
-
     btop
     nvtop
-    pavucontrol
-    pulseaudio
     _7zz
-    openconnect
     remmina
-    hyprshot
     hyprpicker
-    brightnessctl
-    playerctl
-    libnotify
+    wireshark
+
+    hyprshot
+    # pulseaudio
+    # openconnect
+    # brightnessctl
+    # playerctl
+    # libnotify
     # hyprflow
     # cliphist
     # wl-clipboard
-    
-    jdk25
-    # stdenv
-    # cmake
-    # ninja
-    # cargo
-    # rustc
-    # python3
 
-    hwinfo
-    wireshark
+    # C/C++
+    cmake
+    ninja
+    gnumake
+    pkg-config
+    clang-tools
+    gdb
+
+    # Java
+    jdk25
+    maven
+    gradle
+
+    # Rust
+    rustc
+    cargo
+    rustfmt
+    clippy
+    rust-analyzer
+
+    # Python
+    (python312.withPackages (ps: with ps; [
+      pip
+      setuptools
+      wheel
+      # numpy
+      # pandas
+    ]))
+    uv
+    ruff
+    pyright
   ];
 }

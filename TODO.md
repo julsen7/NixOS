@@ -19,3 +19,15 @@
   - Network:
     - mit wlans wie eduroam (anderen sicherheiten) verbinden können
     - IPv6 Adresse zeigt bei zu kleinem Fenster bis in die scrollbar
+
+## Zu ersetzen
+
+- hyprshot
+- pulseaudio
+- openconnect
+- brightnessctl
+- playerctl
+- libnotify
+- hyprflow
+- cliphist
+- wl-clipboard
