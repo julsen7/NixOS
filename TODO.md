@@ -16,6 +16,8 @@
 - geöffnete elemente und island sollen nach außen gerundet sein zum wallpaper-rectangle wrapper (ähnlich zu caelestia dots)
 
 - Settings-App
+  - Audio:
+    - left/right balancing funktioniert falsch
   - Network:
     - mit wlans wie eduroam (anderen sicherheiten) verbinden können
     - IPv6 Adresse zeigt bei zu kleinem Fenster bis in die scrollbar
