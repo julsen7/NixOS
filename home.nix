@@ -837,6 +837,7 @@ in {
     btop
     nvtop
     pavucontrol
+    pulseaudio
     _7zz
     openconnect
     remmina
