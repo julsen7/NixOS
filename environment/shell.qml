@@ -8,6 +8,7 @@ import qs.modules.lock
 import qs.modules.notifications
 import qs.modules.osd
 import qs.modules.session
+import qs.modules.settings
 import qs.modules.wallpaper
 
 ShellRoot {
@@ -20,5 +21,6 @@ ShellRoot {
     Notifications { }
     Osd { }
     Session { }
+    Settings { }
     Lock { }
 }

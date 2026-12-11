@@ -13,5 +13,5 @@ StatusItem {
         : percent < 80 ? "" : ""
     label: percent + "%"
     tooltip: "Batterie: " + percent + "%"
-    onClicked: Visibility.toggle("controlCenter")
+    onClicked: Visibility.openSettings(3)
 }

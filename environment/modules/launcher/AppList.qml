@@ -17,10 +17,10 @@ ListView {
     // Entries that are not desktop files.
     readonly property var extras: [{
         name: "Settings",
-        genericName: "Control Center",
-        comment: "Audio, Wi-Fi und Benachrichtigungen",
+        genericName: "Einstellungen",
+        comment: "Netzwerk, VPN und Bluetooth",
         icon: Quickshell.shellPath("assets/settings_icon.jpg"),
-        action: () => Visibility.toggle("controlCenter")
+        action: () => Visibility.openSettings(0)
     }]
 
     function launch(app: var): void {

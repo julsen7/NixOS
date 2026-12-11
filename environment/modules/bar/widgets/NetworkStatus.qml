@@ -12,7 +12,7 @@ StatusItem {
     icon: Network.wired ? "󰌗" : Network.ssid ? "" : ""
     label: Network.wired ? "LAN" : Network.ssid || "Offline"
     tooltip: Network.iface ? speed || "Messe..." : "Keine Verbindung"
-    onClicked: Visibility.toggle("controlCenter")
+    onClicked: Visibility.openSettings(0)
 
     onHoveredChanged: {
         lastRx = -1;

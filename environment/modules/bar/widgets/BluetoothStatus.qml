@@ -8,5 +8,5 @@ StatusItem {
     icon: "󰂯"
     label: connected.length
     tooltip: connected.length ? connected.map(d => d.name).join("\n") : "Keine Geräte verbunden"
-    onClicked: Visibility.toggle("controlCenter")
+    onClicked: Visibility.openSettings(1)
 }
