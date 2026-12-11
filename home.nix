@@ -844,14 +844,13 @@ in {
     wireshark
 
     hyprshot
-    # pulseaudio
-    # openconnect
-    # brightnessctl
-    # playerctl
-    # libnotify
-    # hyprflow
+    pulseaudio
+    openconnect
+    brightnessctl
+    playerctl
     # cliphist
     # wl-clipboard
+    # hyprflow
 
     # C/C++
     cmake

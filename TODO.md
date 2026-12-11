@@ -23,11 +23,6 @@
 ## Zu ersetzen
 
 - hyprshot
-- pulseaudio
-- openconnect
-- brightnessctl
-- playerctl
-- libnotify
 - hyprflow
 - cliphist
 - wl-clipboard
