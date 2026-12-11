@@ -45,9 +45,7 @@ in {
     categories = [ "AudioVideo" "Recorder" ];
     terminal = false;
   };
-  home.file = {
-    "wallpaper".source = ./wallpaper;
-  };
+  home.file."wallpaper".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/NixOS/wallpaper";
   services.hyprpolkitagent.enable = true;
 
   # PACKAGES
@@ -126,6 +124,10 @@ in {
       hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("qs -c default ipc call panels toggle launcher"))
       hl.bind("SUPER + A", hl.dsp.exec_cmd("qs -c default ipc call panels toggle controlCenter"))
       hl.bind("SUPER + X", hl.dsp.exec_cmd("qs -c default ipc call panels toggle session"))
+      hl.bind("ALT + Tab", hl.dsp.global("quickshell:switcherNext"))
+      hl.bind("ALT + SHIFT + Tab", hl.dsp.global("quickshell:switcherPrev"))
+      hl.bind("ALT + Escape", hl.dsp.global("quickshell:switcherCancel"))
+      hl.bind("ALT + ALT_L", hl.dsp.global("quickshell:switcherCommit"), { release = true, transparent = true, non_consuming = true })
 
       hl.bind("CTRL + ALT + Delete", hl.dsp.exit())
       hl.bind("ALT + F4", hl.dsp.window.close())
