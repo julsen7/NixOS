@@ -9,7 +9,6 @@
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" "libvirtd" ];
     shell = pkgs.zsh;
-    hashedPassword = "$y$j9T$n8yEDLyG5/IORRV5SPJ5I.$KEdyBgQbDYMSWWxeZYgW/NpdKltwuBk7RZU7ydNzb5.";
   };
 
   # BINARIES
@@ -74,6 +73,8 @@
       };
     };
   };
+
+  services.upower.enable = true;
 
   # HARDWARE & GRAPHICS
   zramSwap.enable = true;

@@ -9,7 +9,6 @@
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" "libvirtd" ];
     shell = pkgs.zsh;
-    hashedPassword = "$y$j9T$n8yEDLyG5/IORRV5SPJ5I.$KEdyBgQbDYMSWWxeZYgW/NpdKltwuBk7RZU7ydNzb5.";
   };
 
   # BINARIES
@@ -35,7 +34,10 @@
 
   # NETWORKING
   networking.hostName = "desktop";
-  networking.networkmanager.enable = true;
+  networking.networkmanager = {
+    enable = true;
+    plugins = [ pkgs.networkmanager-openvpn ];
+  };
   services.gvfs = {
     enable = true;
     package = lib.mkForce pkgs.gnome.gvfs;
@@ -56,6 +58,7 @@
     Class = "0x000100";
     FastConnectable = true;
   };
+  services.blueman.enable = true;
   hardware.xpadneo.enable = true;
 
   security.rtkit.enable = true;
@@ -70,6 +73,8 @@
       };
     };
   };
+
+  services.upower.enable = true;
 
   # HARDWARE & GRAPHICS
   zramSwap.enable = true;

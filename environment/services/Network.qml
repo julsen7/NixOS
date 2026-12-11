@@ -17,6 +17,14 @@ Singleton {
         ? active.networks.values.find(n => n.connected)?.name ?? ""
         : ""
 
+    readonly property var wiredDevice: Networking.devices.values.find(d => d.type === DeviceType.Wired) ?? null
+    readonly property var wifiDevice: Networking.devices.values.find(d => d.type === DeviceType.Wifi) ?? null
+
+    function setEthernet(on: bool): void {
+        if (wiredDevice)
+            Quickshell.execDetached(["nmcli", "device", on ? "connect" : "disconnect", wiredDevice.name]);
+    }
+
     function toggleWifi(): void {
         Networking.wifiEnabled = !Networking.wifiEnabled;
     }
