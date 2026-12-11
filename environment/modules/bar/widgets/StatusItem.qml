@@ -9,6 +9,7 @@ Item {
     property string icon: ""
     property color iconColor: Theme.accent
     property string label: ""
+    property real iconWidth: 0          // fixed width for icons that change
     property string tooltip: ""
     readonly property bool hovered: mouse.containsMouse
 
@@ -26,6 +27,8 @@ Item {
             text: root.icon
             color: root.iconColor
             font.pixelSize: 18
+            width: root.iconWidth || implicitWidth
+            horizontalAlignment: Text.AlignHCenter
             anchors.verticalCenter: parent.verticalCenter
         }
         StyledText {

@@ -83,11 +83,11 @@ Rectangle {
                 Keys.onDownPressed: apps.incrementCurrentIndex()
                 Keys.onLeftPressed: event => {
                     if (root.appMode) event.accepted = false;
-                    else wallpapers.decrementCurrentIndex();
+                    else wallpapers.step(-1);
                 }
                 Keys.onRightPressed: event => {
                     if (root.appMode) event.accepted = false;
-                    else wallpapers.incrementCurrentIndex();
+                    else wallpapers.step(1);
                 }
 
                 StyledText {

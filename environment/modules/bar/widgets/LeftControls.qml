@@ -35,6 +35,7 @@ RowLayout {
     StatusItem {
         icon: Audio.micMuted ? "" : ""
         tooltip: Audio.micMuted ? "Mikrofon stumm" : "Mikrofon an"
+        iconWidth: 22
         onClicked: Audio.toggleMic()
     }
 

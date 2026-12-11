@@ -6,7 +6,11 @@ import Quickshell.Widgets
 import qs.config
 
 Row {
+    id: root
+    readonly property bool menuOpen: menu.visible
     spacing: Theme.spacing
+
+    TrayMenu { id: menu }
 
     Repeater {
         model: SystemTray.items
@@ -26,8 +30,7 @@ Row {
                     if (event.button === Qt.LeftButton && !item.onlyMenu) {
                         item.activate();
                     } else if (item.hasMenu) {
-                        const pos = icon.mapToItem(null, 0, icon.height);
-                        item.display(icon.QsWindow.window, pos.x, pos.y);
+                        menu.open(icon, item.menu);
                     }
                 }
             }

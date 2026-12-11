@@ -49,8 +49,9 @@ Variants {
             id: rightTab
             anchors.right: parent.right
             edge: Qt.RightEdge
+            pinned: tray.menuOpen           // keep the tab while its menu is used
 
-            Tray {}
+            Tray { id: tray }
             BluetoothStatus {}
             NetworkStatus {}
             Battery {}
