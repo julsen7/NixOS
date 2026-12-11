@@ -19,7 +19,6 @@ ShellRoot {
 
     Wallpaper { }
     Bar { }
-    ControlCenter { }
     Launcher { }
     Notifications { }
     Osd { }
@@ -28,3 +27,4 @@ ShellRoot {
     Switcher { }
     Lock { }
 }
+q
