@@ -1,10 +1,11 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Services.Pipewire
 import qs.components
 import qs.config
 
-// One device or application stream: marker, name, mute, volume and level meter.
+// One device or application stream: marker, name, mute, volume and channel balance.
 ColumnLayout {
     id: root
 
@@ -12,10 +13,16 @@ ColumnLayout {
     property bool selectable: false
     property bool isDefault: false
     property string label: node?.description || node?.nickname || node?.name || ""
-    property string targetLabel: ""
-    property bool metering: false
+    property var targets: []            // devices a stream can be moved to
+    property var currentTarget: null
+    property var ports: []              // [{ key, label }] of a device
+    property string activePort: ""
+    property bool picking: false
+    property bool balancing: false
+    readonly property var channels: node?.audio?.channels ?? []
     signal chosen()
-    signal moveRequested()
+    signal moveRequested(var device)
+    signal portRequested(string port)
 
     readonly property bool muted: node?.audio?.muted ?? false
 
@@ -56,9 +63,16 @@ ColumnLayout {
             elide: Text.ElideRight
         }
         SettingsButton {
-            visible: root.targetLabel !== ""
-            text: "→ " + (root.targetLabel.length > 28 ? root.targetLabel.slice(0, 27) + "…" : root.targetLabel)
-            onClicked: root.moveRequested()
+            readonly property string name: root.currentTarget?.description || "Gerät wählen"
+            visible: root.targets.length > 0
+            text: "→ " + (name.length > 28 ? name.slice(0, 27) + "…" : name) + " ▾"
+            onClicked: root.picking = !root.picking
+        }
+        SettingsButton {
+            visible: root.channels.length > 1
+            text: "Balance"
+            highlighted: root.balancing
+            onClicked: root.balancing = !root.balancing
         }
         SettingsButton {
             text: root.muted ? "Stumm" : "Ton an"
@@ -83,23 +97,66 @@ ColumnLayout {
         }
     }
 
-    Rectangle {
+    Flow {
+        visible: root.picking
         Layout.fillWidth: true
-        implicitHeight: 3
-        radius: 2
-        color: Theme.surface
+        spacing: Theme.spacing
 
-        Rectangle {
-            width: parent.width * Math.min(1, monitor.peak)
-            height: parent.height
-            radius: 2
-            color: Theme.accent
+        Repeater {
+            model: root.picking ? root.targets : []
+            SettingsButton {
+                required property var modelData
+                text: modelData.description || modelData.name
+                highlighted: modelData === root.currentTarget
+                onClicked: {
+                    root.picking = false;
+                    root.moveRequested(modelData);
+                }
+            }
         }
     }
 
-    PwNodePeakMonitor {
-        id: monitor
-        node: root.node
-        enabled: root.metering && !root.muted
+    // Ports of a device, for example speakers or headphones.
+    Flow {
+        visible: root.ports.length > 1
+        Layout.fillWidth: true
+        spacing: Theme.spacing
+
+        Repeater {
+            model: root.ports
+            SettingsButton {
+                required property var modelData
+                text: modelData.label
+                highlighted: modelData.key === root.activePort
+                onClicked: root.portRequested(modelData.key)
+            }
+        }
+    }
+
+    Repeater {
+        model: root.balancing ? root.channels.length : 0
+
+        RowLayout {
+            id: channel
+            required property int index
+
+            StyledText {
+                Layout.preferredWidth: 110
+                text: PwAudioChannel.toString(root.channels[channel.index])
+                color: Theme.subtext
+                elide: Text.ElideRight
+            }
+            BarSlider {
+                Layout.fillWidth: true
+                trackColor: Theme.surface
+                to: 150
+                value: (root.node?.audio?.volumes[channel.index] ?? 0) * 100
+                onMoved: {
+                    const volumes = [...root.node.audio.volumes];
+                    volumes[channel.index] = value / 100;
+                    root.node.audio.volumes = volumes;
+                }
+            }
+        }
     }
 }

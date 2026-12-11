@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 import qs.components
 import qs.config
 
@@ -80,6 +81,11 @@ ColumnLayout {
                 checked: root.modelData.wakeAllowed
                 onToggled: value => root.modelData.wakeAllowed = value
             }
+        }
+        SettingsButton {
+            visible: root.modelData.paired
+            text: "Datei senden"
+            onClicked: Quickshell.execDetached(["blueman-sendto", "--device=" + root.modelData.address])
         }
         InputField {
             placeholder: "Neuer Name, mit Enter speichern"

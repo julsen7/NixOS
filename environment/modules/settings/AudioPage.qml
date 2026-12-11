@@ -10,14 +10,15 @@ import qs.services
 SettingsPage {
     id: root
 
-    // Level meters are capture streams themselves, so leave them out.
-    readonly property var nodes: Pipewire.nodes.values.filter(n => n.audio
-        && n.name !== "quickshell-peak-monitor" && n.properties["stream.monitor"] !== "true")
+    readonly property var nodes: Pipewire.nodes.values.filter(n => n.audio)
     readonly property var outputs: nodes.filter(n => !n.isStream && n.isSink)
     readonly property var inputs: nodes.filter(n => !n.isStream && !n.isSink)
+    // Streams are only listed once their properties are known, so that level
+    // meters of other mixers (pavucontrol) can be left out.
+    readonly property var streams: nodes.filter(n => n.isStream && n.ready && n.properties["stream.monitor"] !== "true")
     // An output stream is an application playing, an input stream one recording.
-    readonly property var playing: nodes.filter(n => n.isStream && n.isSink)
-    readonly property var recording: nodes.filter(n => n.isStream && !n.isSink)
+    readonly property var playing: streams.filter(n => n.isSink)
+    readonly property var recording: streams.filter(n => !n.isSink)
 
     function appName(node: var): string {
         const app = node.properties["application.name"] || node.name;
@@ -31,13 +32,15 @@ SettingsPage {
         return link ? (stream.isSink ? link.target : link.source) : null;
     }
 
-    // Moves a stream to the device after its current one.
-    function cycle(stream: var, devices: var): void {
-        if (devices.length > 0)
-            AudioDevices.move(stream, devices[(devices.indexOf(current(stream)) + 1) % devices.length]);
-    }
-
     onVisibleChanged: if (visible) AudioDevices.refresh()
+
+    // Notices plugged headphones; the lists only change when something differs.
+    Timer {
+        running: root.visible
+        interval: 3000
+        repeat: true
+        onTriggered: AudioDevices.refresh()
+    }
 
     PwObjectTracker { objects: root.nodes }
 
@@ -52,8 +55,10 @@ SettingsPage {
                 node: modelData
                 selectable: true
                 isDefault: Pipewire.defaultAudioSink === modelData
-                metering: root.visible
                 onChosen: Pipewire.preferredDefaultAudioSink = modelData
+                ports: AudioDevices.sinks[modelData.name]?.ports ?? []
+                activePort: AudioDevices.sinks[modelData.name]?.active ?? ""
+                onPortRequested: port => AudioDevices.setPort("sink", modelData.name, port)
             }
         }
     }
@@ -69,8 +74,10 @@ SettingsPage {
                 node: modelData
                 selectable: true
                 isDefault: Pipewire.defaultAudioSource === modelData
-                metering: root.visible
                 onChosen: Pipewire.preferredDefaultAudioSource = modelData
+                ports: AudioDevices.sources[modelData.name]?.ports ?? []
+                activePort: AudioDevices.sources[modelData.name]?.active ?? ""
+                onPortRequested: port => AudioDevices.setPort("source", modelData.name, port)
             }
         }
     }
@@ -85,9 +92,9 @@ SettingsPage {
                 required property var modelData
                 node: modelData
                 label: root.appName(modelData)
-                targetLabel: root.current(modelData)?.description || "Gerät wechseln"
-                metering: root.visible
-                onMoveRequested: root.cycle(modelData, root.outputs)
+                targets: root.outputs
+                currentTarget: root.current(modelData)
+                onMoveRequested: device => AudioDevices.move(modelData, device)
             }
         }
     }
@@ -102,9 +109,9 @@ SettingsPage {
                 required property var modelData
                 node: modelData
                 label: root.appName(modelData)
-                targetLabel: root.current(modelData)?.description || "Gerät wechseln"
-                metering: root.visible
-                onMoveRequested: root.cycle(modelData, root.inputs)
+                targets: root.inputs
+                currentTarget: root.current(modelData)
+                onMoveRequested: device => AudioDevices.move(modelData, device)
             }
         }
     }
