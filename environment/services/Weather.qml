@@ -14,13 +14,19 @@ Singleton {
     property string temp: "--°C"
     property string sunrise: "--:--"
     property string sunset: "--:--"
+    property string feelsLike: "--°C"
+    property string high: "--°C"
+    property string low: "--°C"
+    property var hourly: []
 
     function reload(): void {
         const url = "https://api.open-meteo.com/v1/forecast"
             + "?latitude=" + Config.weather.latitude
             + "&longitude=" + Config.weather.longitude
-            + "&current=temperature_2m,is_day,weather_code"
-            + "&daily=sunrise,sunset&timezone=auto&forecast_days=1";
+            + "&current=temperature_2m,apparent_temperature,is_day,weather_code"
+            + "&hourly=weather_code,temperature_2m,precipitation_probability"
+            + "&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min"
+            + "&timezone=auto&forecast_days=2";
         const xhr = new XMLHttpRequest();
         xhr.open("GET", url);
         xhr.onreadystatechange = () => {
@@ -33,6 +39,18 @@ Singleton {
             root.temp = Math.round(json.current.temperature_2m) + "°C";
             root.sunrise = json.daily.sunrise[0].split("T")[1];
             root.sunset = json.daily.sunset[0].split("T")[1];
+            root.feelsLike = Math.round(json.current.apparent_temperature) + "°C";
+            root.high = Math.round(json.daily.temperature_2m_max[0]) + "°C";
+            root.low = Math.round(json.daily.temperature_2m_min[0]) + "°C";
+
+            // Six hours, starting with the current one.
+            const start = json.hourly.time.findIndex(t => new Date(t).getTime() > Date.now() - 3600000);
+            root.hourly = json.hourly.time.slice(start, start + 6).map((t, i) => ({
+                hour: i === 0 ? "Jetzt" : t.split("T")[1],
+                temp: Math.round(json.hourly.temperature_2m[start + i]),
+                rain: json.hourly.precipitation_probability[start + i] ?? 0,
+                icon: root.getWeatherInfo(json.hourly.weather_code[start + i], true).icon
+            }));
             root.loaded = true;
         };
         xhr.send();

@@ -1,3 +1,4 @@
+import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Services.Pam
@@ -13,10 +14,10 @@ Scope {
         if (pam.active || text === "")
             return;
         password = text;
-        message = "Checking...";
+        message = "Prüfe...";
         if (!pam.start()) {
             password = "";
-            message = "Could not start authentication";
+            message = "Anmeldung konnte nicht gestartet werden";
         }
     }
 
@@ -33,8 +34,12 @@ Scope {
                 root.message = "";
                 Visibility.locked = false;
             } else {
-                root.message = "Wrong password";
+                root.message = "Falsches Passwort";
             }
+        }
+        onError: {
+            root.password = "";
+            root.message = "Fehler bei der Anmeldung";
         }
     }
 
@@ -42,9 +47,12 @@ Scope {
         locked: Visibility.locked
 
         WlSessionLockSurface {
+            color: "black"
+
             LockSurface {
                 anchors.fill: parent
                 message: root.message
+                busy: pam.active
                 onSubmitted: text => root.submit(text)
             }
         }
