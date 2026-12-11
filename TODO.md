@@ -1,19 +1,21 @@
 # TODO
 
-## BUGS & FEATURES
+## BUGS/FEATURES
 
 - prism launcher: profile (+ image)
+- easyeffects reparieren (autostart und auswahl von preset)
 
 ## QuickShell
 
 - dunst
 - snappy-switcher
-- settings
+
 - Settings-App
+  - Design:
+    - "x" zum schließen oben rechts
   - Network:
-    - ethernet (local ip anzeigen) und deaktivierbar machen
-    - mögliche wlans inklusive verbinden
-    - andere sicherheits anforderungen (wie eduroam)
+    - local ip anzeigen
+    - wlans wie eduroam
     - statistik
   - Bluetooth
     - liste an geräten (disconnect und unpair)
@@ -24,7 +26,3 @@
   - Battery
     - grafik für verlauf
     - status (eingesteckt, lädt nicht, nur noch wenig)
-- BottomMenu: Glitch
-- feste breite dynamicisland
-- wiremix und bluetui
-- easyeffects reparieren (autostart und auswahl von preset)
