@@ -17,13 +17,7 @@ Scope {
                 spacing: Theme.spacing
 
                 TextButton { text: "Lock"; onClicked: Visibility.lock() }
-                TextButton {
-                    text: "Suspend"
-                    onClicked: {
-                        Visibility.lock();
-                        Quickshell.execDetached(["systemctl", "suspend"]);
-                    }
-                }
+                TextButton { text: "Suspend"; onClicked: { Visibility.lock(); Quickshell.execDetached(["systemctl", "suspend"]); } }
                 TextButton { text: "Log out"; onClicked: Compositor.logout() }
                 TextButton { text: "Reboot"; onClicked: Quickshell.execDetached(["systemctl", "reboot"]) }
                 TextButton { text: "Shut down"; onClicked: Quickshell.execDetached(["systemctl", "poweroff"]) }

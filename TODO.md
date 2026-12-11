@@ -7,22 +7,18 @@
 
 ## QuickShell
 
-- dunst
-- snappy-switcher
+- alt-tab funktionalität zum app wechseln und cyclen mit tab, select beim loslassen
+
+- mikro-symbol in bar soll immer gleich breit sein
+
+- rechtsklick dropdowns auf tray-symbole sollen einheitlich aussehen
+
+- Launcher:
+  - Wallpaper mit animation setzen
+  - Beim durch scrollen/wischen durch die wallpaper, ebenfalls wallpaper als vorschau setzen, erst bei loslassen oder klick wallpaper entgültig setzen
 
 - Settings-App
   - Design:
-    - "x" zum schließen oben rechts
+    - scrollbar in allen tabs
   - Network:
-    - local ip anzeigen
-    - wlans wie eduroam
-    - statistik
-  - Bluetooth
-    - liste an geräten (disconnect und unpair)
-    - neues gerät suchen (per mac adresse)
-  - Audio
-    - Output regler und geräte darunter (default als marker) mit mute-button
-    - input regler und geräte darunter (default als marker) mit mute-button
-  - Battery
-    - grafik für verlauf
-    - status (eingesteckt, lädt nicht, nur noch wenig)
+    - mit wlans wie eduroam (anderen sicherheiten) verbinden können
