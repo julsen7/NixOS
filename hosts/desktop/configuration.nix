@@ -35,7 +35,10 @@
 
   # NETWORKING
   networking.hostName = "desktop";
-  networking.networkmanager.enable = true;
+  networking.networkmanager = {
+    enable = true;
+    plugins = [ pkgs.networkmanager-openvpn ];
+  };
   services.gvfs = {
     enable = true;
     package = lib.mkForce pkgs.gnome.gvfs;
@@ -56,6 +59,7 @@
     Class = "0x000100";
     FastConnectable = true;
   };
+  services.blueman.enable = true;
   hardware.xpadneo.enable = true;
 
   security.rtkit.enable = true;

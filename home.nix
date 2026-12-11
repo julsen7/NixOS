@@ -99,6 +99,8 @@ in {
         hl.exec_cmd("xrandr --output HDMI-A-1 --primary")
       end)
 
+      hl.window_rule({ name = "qs-settings", match = { class = "org.quickshell", title = "Settings" }, float = true })
+
       -- General
       hl.config({
         general = {
@@ -835,7 +837,6 @@ in {
     btop
     nvtop
     pavucontrol
-    blueman
     _7zz
     openconnect
     remmina
