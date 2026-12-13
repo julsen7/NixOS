@@ -841,7 +841,15 @@ in {
     _7zz
     remmina
     hyprpicker
+    nmap
     wireshark
+    metasploit
+    aircrack-ng
+    hashcat
+    john
+    thc-hydra
+    # skipfish
+    foremost
 
     hyprshot
     pulseaudio
