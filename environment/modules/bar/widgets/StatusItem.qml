@@ -11,6 +11,7 @@ Item {
     property string label: ""
     property real iconWidth: 0          // fixed width for icons that change
     property string tooltip: ""
+    property bool hoverBackground: true
     readonly property bool hovered: mouse.containsMouse
 
     signal clicked()
@@ -18,6 +19,14 @@ Item {
 
     implicitWidth: row.implicitWidth
     implicitHeight: row.implicitHeight
+
+    Rectangle {
+        anchors { fill: parent; margins: -6 }
+        radius: Theme.radius
+        color: Theme.surfaceHigh
+        opacity: root.hoverBackground && root.hovered ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: 120 } }
+    }
 
     Row {
         id: row

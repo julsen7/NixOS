@@ -10,6 +10,8 @@ Rectangle {
     property real maxWidth: 1600
     property real maxHeight: 600
     readonly property bool appMode: !search.text.startsWith(">")
+    // Outward curves where the sheet meets the frame at the bottom.
+    readonly property real flare: Math.max(0, Math.min(Theme.frameRadius, height - Theme.frameRadius - Theme.frameWidth))
 
     width: appMode || !open ? Math.min(600, maxWidth) : maxWidth
     height: !open ? 8 : appMode ? maxHeight : 250

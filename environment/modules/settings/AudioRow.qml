@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell.Services.Pipewire
 import qs.components
 import qs.config
+import qs.services
 
 // One device or application stream: marker, name, mute, volume and channel balance.
 ColumnLayout {
@@ -20,6 +21,28 @@ ColumnLayout {
     property bool picking: false
     property bool balancing: false
     readonly property var channels: node?.audio?.channels ?? []
+    readonly property bool stereo: channels.length === 2
+    property real balanceBase: 0        // loudest channel when a drag started
+
+    // -100 (left only) to 100 (right only), 0 when both channels are equal.
+    readonly property real balance: {
+        const v = node?.audio?.volumes ?? [];
+        if (v.length !== 2)
+            return 0;
+        const peak = Math.max(v[0], v[1]);
+        if (peak <= 0)
+            return 0;
+        return (v[1] >= v[0] ? 1 - v[0] / peak : -(1 - v[1] / peak)) * 100;
+    }
+
+    function setBalance(b: real): void {
+        const audio = node?.audio;
+        if (!audio || audio.volumes.length !== 2)
+            return;
+        const peak = balanceBase > 0 ? balanceBase : Math.max(audio.volumes[0], audio.volumes[1]);
+        const quieter = peak * (1 - Math.abs(b) / 100);
+        audio.volumes = b >= 0 ? [quieter, peak] : [peak, quieter];
+    }
     signal chosen()
     signal moveRequested(var device)
     signal portRequested(string port)
@@ -88,7 +111,7 @@ ColumnLayout {
             to: 150
             value: (root.node?.audio?.volume ?? 0) * 100
             opacity: root.muted ? 0.4 : 1
-            onMoved: if (root.node?.audio) root.node.audio.volume = value / 100
+            onMoved: Audio.scale(root.node, value / 100, 1.5)
         }
         StyledText {
             Layout.preferredWidth: 48
@@ -133,8 +156,30 @@ ColumnLayout {
         }
     }
 
+    // Stereo: one slider from left to right, snapping to the middle.
+    RowLayout {
+        visible: root.balancing && root.stereo
+        Layout.fillWidth: true
+
+        StyledText { text: "L"; color: Theme.subtext }
+        BarSlider {
+            id: balanceSlider
+            Layout.fillWidth: true
+            trackColor: Theme.surface
+            centered: true
+            icon: "\u2194"
+            from: -100
+            to: 100
+            value: root.balance
+            onPressedChanged: if (pressed) root.balanceBase = Math.max(root.node.audio.volumes[0], root.node.audio.volumes[1])
+            onMoved: root.setBalance(Math.abs(value) < 4 ? 0 : value)
+        }
+        StyledText { text: "R"; color: Theme.subtext }
+    }
+
+    // More channels: one slider each.
     Repeater {
-        model: root.balancing ? root.channels.length : 0
+        model: root.balancing && !root.stereo ? root.channels.length : 0
 
         RowLayout {
             id: channel

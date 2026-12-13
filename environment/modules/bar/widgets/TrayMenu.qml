@@ -1,16 +1,14 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Widgets
 import qs.components
 import qs.config
 
 // The same menu for every tray icon, drawn by the shell instead of the toolkit.
-PopupWindow {
+MenuPopup {
     id: root
 
-    property Item target: null
     property var handle: null
     property var parents: []            // menus above the open submenu
 
@@ -19,29 +17,17 @@ PopupWindow {
         close();
         if (again)
             return;
-        target = item;
         handle = menu;
-        visible = true;
+        toggle(item);
     }
 
-    function close(): void {
-        visible = false;
+    onDismissed: {
         parents = [];
         handle = null;
     }
 
-    anchor.item: target
-    anchor.edges: Edges.Bottom
-    anchor.gravity: Edges.Bottom
     implicitWidth: 260
     implicitHeight: Math.max(1, column.implicitHeight + Theme.spacing * 2)
-    color: "transparent"
-
-    HyprlandFocusGrab {
-        windows: [root]
-        active: root.visible
-        onCleared: root.close()
-    }
 
     QsMenuOpener {
         id: opener

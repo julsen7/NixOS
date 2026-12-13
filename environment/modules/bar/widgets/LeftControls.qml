@@ -34,9 +34,10 @@ RowLayout {
 
     StatusItem {
         icon: Audio.micMuted ? "" : ""
-        tooltip: Audio.micMuted ? "Mikrofon stumm" : "Mikrofon an"
+        tooltip: (Audio.micMuted ? "Mikrofon stumm" : "Mikrofon an") + " (Rechtsklick: Audio-Einstellungen)"
         iconWidth: 22
         onClicked: Audio.toggleMic()
+        onRightClicked: Visibility.openSettings(2)
     }
 
     BarSlider {
@@ -47,7 +48,8 @@ RowLayout {
             : value < 33 ? ""
             : value < 66 ? "" : ""
         onMoved: Audio.setVolume(value / 100)
-        onRightClicked: Audio.toggleMute()
+        onMiddleClicked: Audio.toggleMute()
+        onRightClicked: Visibility.openSettings(2)
     }
 
     BarSlider {

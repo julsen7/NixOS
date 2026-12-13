@@ -66,9 +66,11 @@ ListView {
         width: root.width - 10
         height: 68
         radius: Theme.frameRadius
-        color: Theme.surfaceHigh
+        color: mouse.containsMouse || ListView.isCurrentItem ? Theme.surfaceHover : Theme.surfaceHigh
         border.width: ListView.isCurrentItem || mouse.containsMouse ? 2 : 0
-        border.color: Theme.accent
+        border.color: Theme.outline
+
+        Behavior on color { ColorAnimation { duration: Theme.animMs } }
 
         IconImage {
             id: icon

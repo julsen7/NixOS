@@ -106,6 +106,8 @@
   services.displayManager = {
     # sddm.wayland.enable = true;
     defaultSession = "hyprland-uwsm";
+    # autoLogin.enable = true;
+    # autoLogin.user = "julsen";
   };
 
   # PROGRAMS

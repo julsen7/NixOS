@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import qs.config
 import qs.services
+import qs.components
 import qs.modules.bar.widgets
 
 Variants {
@@ -37,6 +38,9 @@ Variants {
             }
         }
 
+        Flare { x: island.x + island.width; y: Theme.frameWidth; radius: island.flare }
+        Flare { x: island.x - island.flare; y: Theme.frameWidth; radius: island.flare; flipX: true }
+
         Island {
             id: island
             z: 1
@@ -49,9 +53,10 @@ Variants {
             id: rightTab
             anchors.right: parent.right
             edge: Qt.RightEdge
-            pinned: tray.menuOpen           // keep the tab while its menu is used
+            pinned: tray.menuOpen || drives.menuOpen   // keep the tab while a menu is used
 
             Tray { id: tray }
+            DriveMenu { id: drives }
             BluetoothStatus {}
             NetworkStatus {}
             Battery {}

@@ -8,10 +8,12 @@ Slider {
 
     property string icon: ""
     property color trackColor: Theme.surfaceHigh
+    property bool centered: false       // fill from the middle, for balance
     signal rightClicked()
+    signal middleClicked()
 
-    implicitWidth: 150
-    implicitHeight: 28
+    implicitWidth: 240
+    implicitHeight: 36
     from: 0
     to: 100
     stepSize: 1
@@ -20,12 +22,14 @@ Slider {
         x: root.leftPadding
         y: root.topPadding + (root.availableHeight - height) / 2
         width: root.availableWidth
-        height: 18
+        height: 20
         radius: height / 2
         color: root.trackColor
 
         Rectangle {
-            width: root.visualPosition * parent.width
+            x: root.centered ? Math.min(root.visualPosition, 0.5) * parent.width : 0
+            width: root.centered ? Math.abs(root.visualPosition - 0.5) * parent.width
+                : root.visualPosition * parent.width
             height: parent.height
             radius: parent.radius
             color: Theme.accent
@@ -35,15 +39,17 @@ Slider {
     handle: Rectangle {
         x: root.leftPadding + root.visualPosition * (root.availableWidth - width)
         y: root.topPadding + (root.availableHeight - height) / 2
-        implicitWidth: 28
-        implicitHeight: 28
+        implicitWidth: 36
+        implicitHeight: 36
         radius: height / 2
-        color: Theme.surfaceHigh
+        color: root.pressed ? Theme.accent : Theme.text
 
         StyledText {
             anchors.centerIn: parent
             text: root.pressed ? Math.round(root.value) : root.icon
-            font.pixelSize: root.pressed ? 12 : 16
+            color: Theme.surface
+            font.pixelSize: root.pressed ? 15 : 20
+            font.bold: root.pressed
         }
     }
 
@@ -51,5 +57,9 @@ Slider {
     TapHandler {
         acceptedButtons: Qt.RightButton
         onTapped: root.rightClicked()
+    }
+    TapHandler {
+        acceptedButtons: Qt.MiddleButton
+        onTapped: root.middleClicked()
     }
 }

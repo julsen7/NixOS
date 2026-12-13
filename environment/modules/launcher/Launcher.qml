@@ -2,6 +2,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
+import qs.components
+import qs.config
 import qs.services
 
 // Bottom menu. Opens on hover at the screen edge or via "panels toggle launcher".
@@ -28,12 +30,26 @@ Variants {
         WlrLayershell.keyboardFocus: forced ? WlrKeyboardFocus.Exclusive
             : open ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
+        Flare {
+            x: sheet.x + sheet.width
+            y: window.height - Theme.frameWidth - radius
+            radius: sheet.flare
+            flipY: true
+        }
+        Flare {
+            x: sheet.x - radius
+            y: window.height - Theme.frameWidth - radius
+            radius: sheet.flare
+            flipX: true
+            flipY: true
+        }
+
         LauncherSheet {
             id: sheet
             anchors.bottom: parent.bottom
             anchors.horizontalCenter: parent.horizontalCenter
             open: window.open
-            maxWidth: window.width
+            maxWidth: window.width - Theme.frameRadius * 2   // room for the curves
             maxHeight: window.height
 
             HoverHandler { id: hover }

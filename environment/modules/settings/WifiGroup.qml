@@ -24,8 +24,11 @@ SettingsGroup {
         return [QN.WifiSecurityType.WpaPsk, QN.WifiSecurityType.Wpa2Psk, QN.WifiSecurityType.Sae].includes(net.security);
     }
 
+    // eduroam and similar. Networks whose security NetworkManager reports as
+    // Unknown (WPA2/WPA3 transition mode, for example) are treated the same way.
     function isEnterprise(net: var): bool {
-        return [QN.WifiSecurityType.WpaEap, QN.WifiSecurityType.Wpa2Eap].includes(net.security);
+        return [QN.WifiSecurityType.WpaEap, QN.WifiSecurityType.Wpa2Eap, QN.WifiSecurityType.DynamicWep,
+            QN.WifiSecurityType.Unknown].includes(net.security);
     }
 
     function activate(net: var): void {
@@ -38,7 +41,7 @@ SettingsGroup {
         else if (supportsPassword(net) || isEnterprise(net))
             prompt = net;
         else
-            error = "Diese Verschlüsselung bitte mit nmtui einrichten.";
+            error = "Diese Verschlüsselung (WEP, Suite B) bitte mit nmtui einrichten.";
     }
 
     // Scan only while the page is shown.

@@ -6,6 +6,8 @@ import Quickshell
 Singleton {
     readonly property color surface: "#050505"
     readonly property color surfaceHigh: "#303030"
+    readonly property color surfaceHover: "#404040"   // hovered rows and pills
+    readonly property color outline: "#707070"        // borders of selected rows
     readonly property color text: "#e0e0e0"
     readonly property color subtext: "#888888"
     readonly property color accent: "#24bd5c"

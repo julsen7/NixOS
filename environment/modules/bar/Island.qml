@@ -7,6 +7,9 @@ Rectangle {
     id: root
     default property alias content: expanded.data
     readonly property bool open: hover.hovered
+    // Radius of the outward curves where the island meets the frame. They only
+    // fit on the straight part of the island's side.
+    readonly property real flare: Math.max(0, Math.min(Theme.frameRadius, height - Theme.frameRadius - Theme.frameWidth))
 
     implicitWidth: open ? expanded.implicitWidth + Theme.padding * 4 : 140
     implicitHeight: open ? expanded.implicitHeight + Theme.padding * 4 : Config.bar.height

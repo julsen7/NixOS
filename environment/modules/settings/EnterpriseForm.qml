@@ -8,7 +8,13 @@ ColumnLayout {
     id: root
 
     required property string ssid
-    property bool ttls: false
+    // [label, eap, phase2]
+    readonly property var methods: [
+        ["PEAP / MSCHAPv2", "peap", "mschapv2"],
+        ["TTLS / PAP", "ttls", "pap"],
+        ["TTLS / MSCHAPv2", "ttls", "mschapv2"]
+    ]
+    property int method: 0
     property string error: ""
     signal done()
 
@@ -20,8 +26,8 @@ ColumnLayout {
             return;
         }
         Eap.connectNetwork(ssid, {
-            eap: ttls ? "ttls" : "peap",
-            phase2: ttls ? "pap" : "mschapv2",
+            eap: methods[method][1],
+            phase2: methods[method][2],
             identity: identity.text.trim(),
             anonymous: anonymous.text.trim(),
             domain: domain.text.trim(),
@@ -34,8 +40,16 @@ ColumnLayout {
 
     RowLayout {
         StyledText { text: "Methode"; color: Theme.subtext }
-        SettingsButton { text: "PEAP / MSCHAPv2"; highlighted: !root.ttls; onClicked: root.ttls = false }
-        SettingsButton { text: "TTLS / PAP"; highlighted: root.ttls; onClicked: root.ttls = true }
+        Repeater {
+            model: root.methods
+            SettingsButton {
+                required property var modelData
+                required property int index
+                text: modelData[0]
+                highlighted: root.method === index
+                onClicked: root.method = index
+            }
+        }
     }
     InputField { id: identity; placeholder: "Benutzerkennung, z. B. ab123456@uni.de" }
     InputField { id: password; placeholder: "Passwort"; echoMode: TextInput.Password; onAccepted: root.submit() }
