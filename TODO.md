@@ -8,6 +8,7 @@
 ## QuickShell
 
 - udiskie zeigt eingehängtes medium nicht in tray-menu an
+- settings app als custom icon in workspaces
 
 - Settings-App
   - Audio:
