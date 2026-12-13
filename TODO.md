@@ -9,6 +9,7 @@
 
 - udiskie zeigt eingehängtes medium nicht in tray-menu an
 - settings app als custom icon in workspaces
+- auswerfen von wechseldatenträger geht nicht
 
 - Settings-App
   - Audio:
