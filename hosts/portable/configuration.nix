@@ -1,7 +1,7 @@
 { config, lib, pkgs, options, ... }:
 
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [ ./hardware-configuration.nix ../../sddm ];
   system.stateVersion = "26.05";
 
   # USER
@@ -104,21 +104,19 @@
   services.mysql.enable = true;
   services.mysql.package = pkgs.mariadb;
   services.displayManager = {
-    sddm.wayland.enable = true;
+    # sddm.wayland.enable = true;
     defaultSession = "hyprland-uwsm";
-    # autoLogin.enable = true;
-    # autoLogin.user = "julsen";
   };
 
   # PROGRAMS
   nixpkgs.config.allowUnfree = true;
   programs.dconf.enable = true;
-  programs.silentSDDM = {
-    enable = true;
-    # Mögliche Themes: "default", "rei", "ken", "silvia", "everforest",
-    # "catppuccin-latte", "catppuccin-frappe", "catppuccin-macchiato", "catppuccin-mocha", "nord"
-    theme = "default";
-  };
+  # programs.silentSDDM = {
+  #   enable = true;
+  #   # Mögliche Themes: "default", "rei", "ken", "silvia", "everforest",
+  #   # "catppuccin-latte", "catppuccin-frappe", "catppuccin-macchiato", "catppuccin-mocha", "nord"
+  #   theme = "default";
+  # };
   programs.hyprland = {
     enable = true;
     withUWSM = true;

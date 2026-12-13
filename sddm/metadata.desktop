@@ -1,0 +1,6 @@
+[SddmGreeterTheme]
+Name=orbital
+Description=Orbital Clockwork
+Type=sddm-theme
+MainScript=Main.qml
+QtVersion=6

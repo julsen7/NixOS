@@ -9,6 +9,7 @@ Scope {
 
     property string password: ""
     property string message: ""
+    signal failed
 
     function submit(text: string): void {
         if (pam.active || text === "")
@@ -18,6 +19,7 @@ Scope {
         if (!pam.start()) {
             password = "";
             message = "Anmeldung konnte nicht gestartet werden";
+            failed();
         }
     }
 
@@ -35,11 +37,13 @@ Scope {
                 Visibility.locked = false;
             } else {
                 root.message = "Falsches Passwort";
+                root.failed();
             }
         }
         onError: {
             root.password = "";
             root.message = "Fehler bei der Anmeldung";
+            root.failed();
         }
     }
 
@@ -50,10 +54,16 @@ Scope {
             color: "black"
 
             LockSurface {
+                id: surface
                 anchors.fill: parent
                 message: root.message
                 busy: pam.active
-                onSubmitted: text => root.submit(text)
+                onSubmitted: password => root.submit(password)
+
+                Connections {
+                    target: root
+                    function onFailed(): void { surface.fail(); }
+                }
             }
         }
     }
