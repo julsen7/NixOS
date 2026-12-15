@@ -850,6 +850,7 @@ in {
     thc-hydra
     # skipfish
     foremost
+    openrgb
 
     hyprshot
     pulseaudio
