@@ -76,6 +76,8 @@
 
   services.upower.enable = true;
 
+  services.hardware.openrgb.enable = true;
+
   # HARDWARE & GRAPHICS
   zramSwap.enable = true;
   hardware.enableRedistributableFirmware = true;
