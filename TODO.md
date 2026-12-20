@@ -10,6 +10,8 @@
 - udiskie zeigt eingehängtes medium nicht in tray-menu an
 - settings app als custom icon in workspaces
 - auswerfen von wechseldatenträger geht nicht
+- Logout ist auf hauptmonitor nicht ausgefüllt, sondern kreisförmig
+- im logout screen kann man nicht navigieren zum herunterfahren etc.
 
 - Settings-App
   - Audio:
