@@ -8,26 +8,31 @@ Singleton {
 
     readonly property PwNode sink: Pipewire.defaultAudioSink
     readonly property PwNode source: Pipewire.defaultAudioSource
-    readonly property real volume: sink?.audio?.volume ?? 0
+    readonly property real volume: peak(sink)
     readonly property bool muted: sink?.audio?.muted ?? false
     readonly property bool micMuted: source?.audio?.muted ?? false
 
-    // Sets the average volume of a node and keeps the balance between its
-    // channels. Assigning `volume` itself would give every channel the same value.
+    // The volume of a node is its loudest channel, so that turning the balance
+    // does not change the shown volume. PipeWire's `volume` is the average.
+    function peak(node: var): real {
+        const volumes = node?.audio?.volumes ?? [];
+        return volumes.length > 0 ? Math.max(...volumes) : node?.audio?.volume ?? 0;
+    }
+
+    // Sets the loudest channel and keeps the balance between the channels.
+    // Assigning `volume` itself would give every channel the same value.
     function scale(node: var, target: real, limit: real): void {
         const audio = node?.audio;
         if (!audio)
             return;
         target = Math.max(0, Math.min(limit, target));
         const current = [...audio.volumes];
-        const average = current.reduce((a, b) => a + b, 0) / (current.length || 1);
-        if (current.length < 2 || average < 0.001) {
+        const loudest = Math.max(0, ...current);
+        if (current.length < 2 || loudest < 0.001) {
             audio.volume = target;
             return;
         }
-        let factor = target / average;
-        factor = Math.min(factor, limit / Math.max(...current));
-        audio.volumes = current.map(v => v * factor);
+        audio.volumes = current.map(v => v * target / loudest);
     }
 
     function setVolume(v: real): void {

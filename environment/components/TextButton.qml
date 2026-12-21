@@ -6,6 +6,7 @@ Rectangle {
 
     property alias text: label.text
     property bool highlighted: false
+    readonly property bool hovered: mouse.containsMouse
     signal clicked()
 
     implicitWidth: label.implicitWidth + Theme.padding * 2

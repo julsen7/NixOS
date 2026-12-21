@@ -11,7 +11,9 @@ StatusItem {
 
     readonly property bool menuOpen: menu.visible
 
-    visible: Drives.list.length > 0
+    // Stays after a failed eject: the partitions are unmounted by then, and the
+    // error would otherwise disappear together with the icon.
+    visible: Drives.list.length > 0 || Drives.error !== ""
     icon: "\uf287"
     label: Drives.list.length > 1 ? String(Drives.list.length) : ""
     tooltip: "Wechseldatenträger"
@@ -25,7 +27,7 @@ StatusItem {
         // Nothing left to show, for example after ejecting the last medium.
         Connections {
             target: Drives
-            function onListChanged(): void { if (Drives.list.length === 0) menu.close(); }
+            function onListChanged(): void { if (Drives.list.length === 0 && Drives.error === "") menu.close(); }
         }
 
         Rectangle {
@@ -67,6 +69,12 @@ StatusItem {
                             TextButton { text: "Auswerfen"; enabled: !Drives.busy; onClicked: Drives.eject(entry.modelData) }
                         }
                     }
+                }
+
+                TextButton {
+                    visible: Drives.error !== "" && Drives.list.length === 0
+                    text: "Meldung schließen"
+                    onClicked: { Drives.error = ""; menu.close(); }
                 }
 
                 StyledText {

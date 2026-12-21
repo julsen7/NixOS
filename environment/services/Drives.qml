@@ -26,10 +26,27 @@ Singleton {
         run('udisksctl unmount -b "$1"', drive);
     }
 
-    // Unmounts, then powers the whole disk off so it can be unplugged.
+    // Unmounts every partition of the disk (and closes unlocked LUKS
+    // containers), then powers it off so it can be unplugged. Drives that cannot
+    // be powered off, such as card readers and optical drives, get their medium
+    // ejected instead.
     function eject(drive: var): void {
-        run('udisksctl unmount -b "$1" && udisksctl power-off -b "$2"', drive);
+        run(ejectScript, drive);
     }
+
+    readonly property string ejectScript: `disk=$2
+lsblk -nrpo NAME,TYPE "$disk" | tac | while read -r dev type; do
+    if [ -n "$(lsblk -dnro MOUNTPOINTS "$dev")" ]; then
+        udisksctl unmount -b "$dev" || exit 1
+    fi
+    if [ "$type" = crypt ]; then
+        backing=$(lsblk -nrspo NAME "$dev" | sed -n 2p)
+        udisksctl lock -b "$backing" || exit 1
+    fi
+done || exit 1
+sync
+err=$(udisksctl power-off -b "$disk" 2>&1) && exit 0
+eject "$disk" || { printf "%s\\n" "$err" >&2; exit 1; }`
 
     function run(script: string, drive: var): void {
         if (apply.running)

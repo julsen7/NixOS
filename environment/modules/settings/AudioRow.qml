@@ -23,6 +23,8 @@ ColumnLayout {
     readonly property var channels: node?.audio?.channels ?? []
     readonly property bool stereo: channels.length === 2
     property real balanceBase: 0        // loudest channel when a drag started
+    // Some devices list the right channel first.
+    readonly property int leftIndex: channels[0] === PwAudioChannel.FrontRight ? 1 : 0
 
     // -100 (left only) to 100 (right only), 0 when both channels are equal.
     readonly property real balance: {
@@ -32,7 +34,8 @@ ColumnLayout {
         const peak = Math.max(v[0], v[1]);
         if (peak <= 0)
             return 0;
-        return (v[1] >= v[0] ? 1 - v[0] / peak : -(1 - v[1] / peak)) * 100;
+        const l = v[leftIndex], r = v[1 - leftIndex];
+        return (r >= l ? 1 - l / peak : -(1 - r / peak)) * 100;
     }
 
     function setBalance(b: real): void {
@@ -41,7 +44,10 @@ ColumnLayout {
             return;
         const peak = balanceBase > 0 ? balanceBase : Math.max(audio.volumes[0], audio.volumes[1]);
         const quieter = peak * (1 - Math.abs(b) / 100);
-        audio.volumes = b >= 0 ? [quieter, peak] : [peak, quieter];
+        const volumes = [];
+        volumes[leftIndex] = b >= 0 ? quieter : peak;
+        volumes[1 - leftIndex] = b >= 0 ? peak : quieter;
+        audio.volumes = volumes;
     }
     signal chosen()
     signal moveRequested(var device)
@@ -109,14 +115,14 @@ ColumnLayout {
             Layout.fillWidth: true
             trackColor: Theme.surface
             to: 150
-            value: (root.node?.audio?.volume ?? 0) * 100
+            value: Audio.peak(root.node) * 100
             opacity: root.muted ? 0.4 : 1
             onMoved: Audio.scale(root.node, value / 100, 1.5)
         }
         StyledText {
             Layout.preferredWidth: 48
             horizontalAlignment: Text.AlignRight
-            text: Math.round((root.node?.audio?.volume ?? 0) * 100) + "%"
+            text: Math.round(Audio.peak(root.node) * 100) + "%"
         }
     }
 
@@ -170,8 +176,13 @@ ColumnLayout {
             icon: "\u2194"
             from: -100
             to: 100
-            value: root.balance
-            onPressedChanged: if (pressed) root.balanceBase = Math.max(root.node.audio.volumes[0], root.node.audio.volumes[1])
+            // Not while dragging: the late replies would pull the handle back.
+            Binding on value {
+                when: !balanceSlider.pressed
+                value: root.balance
+                restoreMode: Binding.RestoreNone
+            }
+            onPressedChanged: root.balanceBase = pressed ? Audio.peak(root.node) : 0
             onMoved: root.setBalance(Math.abs(value) < 4 ? 0 : value)
         }
         StyledText { text: "R"; color: Theme.subtext }

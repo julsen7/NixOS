@@ -12,26 +12,31 @@ ColumnLayout {
     readonly property var methods: [
         ["PEAP / MSCHAPv2", "peap", "mschapv2"],
         ["TTLS / PAP", "ttls", "pap"],
-        ["TTLS / MSCHAPv2", "ttls", "mschapv2"]
+        ["TTLS / MSCHAPv2", "ttls", "mschapv2"],
+        ["PWD", "pwd", ""]
     ]
     property int method: 0
     property string error: ""
+    // PWD proves both sides know the password; it uses no certificate.
+    readonly property bool certificate: methods[method][1] !== "pwd"
     signal done()
 
     Layout.fillWidth: true
 
     function submit(): void {
-        if ([identity, password, domain, ca].some(field => field.text.trim() === "")) {
-            error = "Benutzerkennung, Passwort, Server-Domain und CA-Zertifikat sind Pflicht.";
+        const required = certificate ? [identity, password, domain, ca] : [identity, password];
+        if (required.some(field => field.text.trim() === "")) {
+            error = certificate ? "Benutzerkennung, Passwort, Server-Domain und CA-Zertifikat sind Pflicht."
+                : "Benutzerkennung und Passwort sind Pflicht.";
             return;
         }
         Eap.connectNetwork(ssid, {
             eap: methods[method][1],
             phase2: methods[method][2],
             identity: identity.text.trim(),
-            anonymous: anonymous.text.trim(),
-            domain: domain.text.trim(),
-            caCert: ca.text.trim(),
+            anonymous: certificate ? anonymous.text.trim() : "",
+            domain: certificate ? domain.text.trim() : "",
+            caCert: certificate ? ca.text.trim() : "",
             password: password.text
         });
         password.clear();
@@ -53,10 +58,10 @@ ColumnLayout {
     }
     InputField { id: identity; placeholder: "Benutzerkennung, z. B. ab123456@uni.de" }
     InputField { id: password; placeholder: "Passwort"; echoMode: TextInput.Password; onAccepted: root.submit() }
-    InputField { id: anonymous; placeholder: "Anonyme Identität (optional)" }
+    InputField { id: anonymous; visible: root.certificate; placeholder: "Anonyme Identität (optional)" }
     // Checking the server name stops fake access points from collecting the password.
-    InputField { id: domain; placeholder: "Server-Domain laut Hochschule, z. B. radius.uni.de" }
-    InputField { id: ca; text: "/etc/ssl/certs/ca-certificates.crt"; placeholder: "CA-Zertifikat" }
+    InputField { id: domain; visible: root.certificate; placeholder: "Server-Domain laut Hochschule, z. B. radius.uni.de" }
+    InputField { id: ca; visible: root.certificate; text: "/etc/ssl/certs/ca-certificates.crt"; placeholder: "CA-Zertifikat" }
     StyledText { visible: root.error !== ""; text: root.error; color: Theme.error }
     RowLayout {
         SettingsButton { text: "Verbinden"; onClicked: root.submit() }

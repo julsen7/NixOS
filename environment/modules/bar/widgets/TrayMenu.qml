@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import QtQml.Models
 import Quickshell
 import Quickshell.Widgets
 import qs.components
@@ -9,30 +10,47 @@ import qs.config
 MenuPopup {
     id: root
 
-    property var handle: null
-    property var parents: []            // menus above the open submenu
+    property var stack: []              // root menu, then each open submenu
+    property var current: null          // opener of the menu being shown
 
     function open(item: Item, menu: var): void {
         const again = visible && target === item;
         close();
         if (again)
             return;
-        handle = menu;
+        stack = [menu];
         toggle(item);
     }
 
-    onDismissed: {
-        parents = [];
-        handle = null;
+    function update(): void {
+        current = openers.objectAt(stack.length - 1);
+    }
+
+    onDismissed: stack = []
+
+    // One opener per level. Quickshell destroys a menu and all of its submenus
+    // as soon as nothing holds it, so switching a single opener to a submenu
+    // (udiskie's "Managed devices") left that submenu empty.
+    Instantiator {
+        id: openers
+        model: ScriptModel { values: root.stack }
+
+        delegate: QsMenuOpener {
+            required property var modelData
+            required property int index
+            menu: modelData
+            // The program rebuilt its menu and this submenu is gone.
+            onMenuChanged: if (!menu && index > 0) {
+                const level = index;
+                Qt.callLater(() => root.stack = root.stack.slice(0, level));
+            }
+        }
+        onObjectAdded: root.update()
+        onObjectRemoved: root.update()
     }
 
     implicitWidth: 260
     implicitHeight: Math.max(1, column.implicitHeight + Theme.spacing * 2)
-
-    QsMenuOpener {
-        id: opener
-        menu: root.handle
-    }
 
     Rectangle {
         anchors.fill: parent
@@ -45,16 +63,13 @@ MenuPopup {
             anchors { left: parent.left; right: parent.right; top: parent.top; margins: Theme.spacing }
 
             MenuRow {
-                visible: root.parents.length > 0
+                visible: root.stack.length > 1
                 text: "‹ Zurück"
-                onClicked: {
-                    root.handle = root.parents[root.parents.length - 1];
-                    root.parents = root.parents.slice(0, -1);
-                }
+                onClicked: root.stack = root.stack.slice(0, -1)
             }
 
             Repeater {
-                model: opener.children
+                model: root.current?.children ?? null
 
                 Item {
                     id: entry
@@ -84,8 +99,7 @@ MenuPopup {
                         arrow: entry.modelData.hasChildren
                         onClicked: {
                             if (entry.modelData.hasChildren) {
-                                root.parents = [...root.parents, root.handle];
-                                root.handle = entry.modelData;
+                                root.stack = [...root.stack, entry.modelData];
                             } else {
                                 entry.modelData.triggered();
                                 root.close();

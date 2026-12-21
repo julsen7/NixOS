@@ -92,7 +92,11 @@ SettingsGroup {
             Connections {
                 target: row.modelData
                 function onConnectionFailed(reason): void {
-                    if (reason === QN.ConnectionFailReason.NoSecrets && root.supportsPassword(row.modelData)) {
+                    if (root.isEnterprise(row.modelData)) {
+                        // A saved profile with wrong data would be reused forever.
+                        root.prompt = row.modelData;
+                        root.error = "Anmeldung an " + row.modelData.name + " fehlgeschlagen. Zugangsdaten neu eingeben.";
+                    } else if (reason === QN.ConnectionFailReason.NoSecrets && root.supportsPassword(row.modelData)) {
                         root.prompt = row.modelData;
                         root.error = "Passwort fehlt oder ist falsch.";
                     } else {

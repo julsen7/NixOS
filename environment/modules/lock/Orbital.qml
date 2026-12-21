@@ -108,6 +108,13 @@ Rectangle {
         field.forceActiveFocus();
     }
 
+    // Tab und Pfeiltasten wandern durch Passwortfeld und Aktionen.
+    function step(from: Item, delta: int): void {
+        const order = [field, sessionAction, rebootAction, shutdownAction, userAction].filter(i => i.visible);
+        const i = order.indexOf(from);
+        order[(i + delta + order.length) % order.length].forceActiveFocus();
+    }
+
     NumberAnimation { id: windupAnim; target: root; property: "windupOffset"; from: 0; to: 150000; duration: 1600; easing.type: Easing.InQuint }
     Timer { id: boomTimer; interval: 1450; onTriggered: boom.restart() }
     ParallelAnimation {
@@ -291,13 +298,26 @@ Rectangle {
         implicitWidth: caption.implicitWidth + 20 * root.s
         implicitHeight: caption.implicitHeight
 
+        readonly property bool active: mouse.containsMouse || activeFocus
+
+        Keys.onReturnPressed: clicked()
+        Keys.onEnterPressed: clicked()
+        Keys.onSpacePressed: clicked()
+        Keys.onTabPressed: root.step(action, 1)
+        Keys.onBacktabPressed: root.step(action, -1)
+        Keys.onRightPressed: root.step(action, 1)
+        Keys.onDownPressed: root.step(action, 1)
+        Keys.onLeftPressed: root.step(action, -1)
+        Keys.onUpPressed: root.step(action, -1)
+        Keys.onEscapePressed: field.forceActiveFocus()
+
         Label {
             id: caption
-            anchors { right: parent.right; rightMargin: mouse.containsMouse ? 15 * root.s : 0 }
+            anchors { right: parent.right; rightMargin: action.active ? 15 * root.s : 0 }
             text: action.label.toUpperCase()
             font.pixelSize: action.size * root.s
             font.letterSpacing: action.spacing * root.s
-            color: mouse.containsMouse ? root.mainText : root.dimText
+            color: action.active ? root.mainText : root.dimText
             Behavior on anchors.rightMargin { NumberAnimation { duration: 200 } }
             Behavior on color { ColorAnimation { duration: 200 } }
         }
@@ -306,7 +326,7 @@ Rectangle {
             text: "✦"
             font.pixelSize: 8 * root.s
             color: root.mainText
-            opacity: mouse.containsMouse ? 1 : 0
+            opacity: action.active ? 1 : 0
         }
         MouseArea { id: mouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: action.clicked() }
     }
@@ -326,11 +346,11 @@ Rectangle {
             anchors { right: parent.right; rightMargin: 80 * root.s; top: parent.top; topMargin: 50 * root.s }
             spacing: 25 * root.s
 
-            Action { visible: root.sessionName !== ""; label: root.sessionName; onClicked: root.sessionClicked() }
+            Action { id: sessionAction; visible: root.sessionName !== ""; label: root.sessionName; onClicked: root.sessionClicked() }
             Divider { visible: root.sessionName !== "" }
-            Action { label: "Neustart"; onClicked: root.rebootClicked() }
+            Action { id: rebootAction; label: "Neustart"; onClicked: root.rebootClicked() }
             Divider {}
-            Action { label: "Herunterfahren"; onClicked: root.shutdownClicked() }
+            Action { id: shutdownAction; label: "Herunterfahren"; onClicked: root.shutdownClicked() }
         }
 
         Column {
@@ -340,7 +360,7 @@ Rectangle {
             width: 350 * root.s
             spacing: 8 * root.s
 
-            Action { anchors.right: parent.right; anchors.rightMargin: -20 * root.s; label: root.userName; size: 18; spacing: 8; onClicked: root.userClicked() }
+            Action { id: userAction; anchors.right: parent.right; anchors.rightMargin: -20 * root.s; label: root.userName; size: 18; spacing: 8; onClicked: root.userClicked() }
 
             Item {
                 width: parent.width
@@ -365,6 +385,10 @@ Rectangle {
                     onAccepted: root.start()
                     onTextEdited: root.failed = false
                     Keys.onEscapePressed: clear()
+                    Keys.onTabPressed: root.step(field, 1)
+                    Keys.onBacktabPressed: root.step(field, -1)
+                    Keys.onUpPressed: root.step(field, -1)
+                    Keys.onDownPressed: root.step(field, 1)
                     Component.onCompleted: forceActiveFocus()
                 }
                 Label {
@@ -403,7 +427,10 @@ Rectangle {
     // Kreisförmiges Aufblenden: ein Ring mit sehr breitem Rand, dessen Loch wächst.
     Rectangle {
         id: curtain
-        property real hole: 0
+        // Fortschritt statt fester Zielgröße: die Fläche bekommt ihre endgültige
+        // Auflösung oft erst nach dem Start (Greeter auf dem Hauptmonitor).
+        property real progress: 0
+        readonly property real hole: progress * diag / 2
         readonly property real diag: Math.sqrt(root.width * root.width + root.height * root.height)
         anchors.centerIn: parent
         z: 200
@@ -413,8 +440,8 @@ Rectangle {
         color: "transparent"
         border.color: "black"
         border.width: diag
-        visible: hole < diag / 2
+        visible: progress < 1
 
-        NumberAnimation on hole { from: 0; to: curtain.diag / 2; duration: 800; easing.type: Easing.InOutCubic }
+        NumberAnimation on progress { from: 0; to: 1; duration: 800; easing.type: Easing.InOutCubic }
     }
 }
