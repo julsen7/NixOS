@@ -7,15 +7,11 @@
 
 ## QuickShell
 
-- udiskie zeigt eingehängtes medium nicht in tray-menu an
-- settings app als custom icon in workspaces
-- auswerfen von wechseldatenträger geht nicht
-- Logout ist auf hauptmonitor nicht ausgefüllt, sondern kreisförmig
-- im logout screen kann man nicht navigieren zum herunterfahren etc.
+- udiskie und eigener wechselndatentraäger punkt wirft fehler beim auswerfen (cannot unmount)
 
 - Settings-App
   - Audio:
-    - left/right balancing funktioniert falsch
+    - wiedergabe section macht kein korrektes wrap around beim fenster anpassen (gerätename ragt über pill hinaus)
   - Network:
     - mit wlans wie eduroam (anderen sicherheiten) verbinden können
 
