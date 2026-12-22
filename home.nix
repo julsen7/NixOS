@@ -124,7 +124,7 @@ in {
 
       -- Keybinds
       hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("qs -c default ipc call panels toggle launcher"))
-      hl.bind("SUPER + ESC", hl.dsp.exec_cmd("qs -c default ipc call panels toggle session"))
+      hl.bind("SUPER + ESCAPE", hl.dsp.exec_cmd("qs -c default ipc call panels toggle session"))
       hl.bind("SUPER + Q", hl.dsp.window.close())
       hl.bind("SUPER + F", hl.dsp.window.float({ action = "toggle" }))
       hl.bind("ALT + TAB", hl.dsp.global("quickshell:switcherNext"))
