@@ -490,7 +490,7 @@ in {
           name = "cpp-devtools";
           publisher = "ms-vscode";
           version = "0.9.3";
-          sha256 = "sha256-5eq0m1jOyYzN8JCJWHWQFdkt1OzvBcO9P7cQ5dY7DoA=";
+          sha256 = "sha256-x+Bx1cz/2vGLBGnYCn7OSf1Ga5mmjkDKz0Z2aydm5KA=";
         }
         {
           name = "cpptools-themes";
