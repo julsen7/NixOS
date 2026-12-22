@@ -27,6 +27,15 @@ lsblk -f
 nixos-install --flake github:julsen7/NixOS#HOST --root /mnt
 ```
 
+Now set the root password and reboot.
+Change to TTY2 (CTRL + ALT + 2) and run the following to change the users password.
+Switch back to TTY1 or reboot.
+
+```bash
+sudo -i
+passwd julsen
+```
+
 ## Other information
 
 Wallpapers:
