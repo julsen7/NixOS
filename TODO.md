@@ -2,8 +2,9 @@
 
 ## BUGS/FEATURES
 
-- prism launcher: profile (+ image)
-- easyeffects reparieren (autostart und auswahl von preset)
+- prism launcher: profile (+ image) direkt importieren
+- easyeffects soll preset aus home.nix automatisch nutzen
+- remmina ist immer im tray
 
 ## QuickShell
 

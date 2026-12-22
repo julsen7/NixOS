@@ -124,16 +124,16 @@ in {
 
       -- Keybinds
       hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("qs -c default ipc call panels toggle launcher"))
-      hl.bind("SUPER + X", hl.dsp.exec_cmd("qs -c default ipc call panels toggle session"))
-      hl.bind("ALT + Tab", hl.dsp.global("quickshell:switcherNext"))
-      hl.bind("ALT + SHIFT + Tab", hl.dsp.global("quickshell:switcherPrev"))
-      hl.bind("ALT + Escape", hl.dsp.global("quickshell:switcherCancel"))
-      hl.bind("ALT + ALT_L", hl.dsp.global("quickshell:switcherCommit"), { release = true, transparent = true, non_consuming = true })
-
-      hl.bind("CTRL + ALT + Delete", hl.dsp.exit())
-      hl.bind("ALT + F4", hl.dsp.window.close())
-      hl.bind("F11", hl.dsp.window.fullscreen())
+      hl.bind("SUPER + ESC", hl.dsp.exec_cmd("qs -c default ipc call panels toggle session"))
+      hl.bind("SUPER + Q", hl.dsp.window.close())
       hl.bind("SUPER + F", hl.dsp.window.float({ action = "toggle" }))
+      hl.bind("ALT + TAB", hl.dsp.global("quickshell:switcherNext"))
+      hl.bind("ALT + SHIFT + TAB", hl.dsp.global("quickshell:switcherPrev"))
+      hl.bind("ALT + ESCAPE", hl.dsp.global("quickshell:switcherCancel"))
+      hl.bind("ALT + ALT_L", hl.dsp.global("quickshell:switcherCommit"), { release = true, transparent = true, non_consuming = true })
+      hl.bind("F11", hl.dsp.window.fullscreen())
+      hl.bind("PRINT", hl.dsp.exec_cmd("uwsm app -- hyprshot -m region --clipboard-only"))
+      hl.bind("SUPER + P", hl.dsp.exec_cmd("uwsm app -- hyprpicker -a"))
 
       hl.bind("SUPER + up", hl.dsp.window.move({ direction = "up" }))
       hl.bind("SUPER + down", hl.dsp.window.move({ direction = "down" }))
@@ -143,8 +143,6 @@ in {
       hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
       hl.bind("SUPER + RETURN", hl.dsp.exec_cmd("uwsm app -- kitty"))
-      hl.bind("SUPER + S", hl.dsp.exec_cmd("uwsm app -- hyprshot -m region --clipboard-only"))
-      hl.bind("SUPER + P", hl.dsp.exec_cmd("uwsm app -- hyprpicker -a"))
       hl.bind("SUPER + E", hl.dsp.exec_cmd("uwsm app -- thunar"))
       hl.bind("SUPER + B", hl.dsp.exec_cmd("uwsm app -- zen"))
       hl.bind("SUPER + M", hl.dsp.exec_cmd("uwsm app -- spotify"))
@@ -236,6 +234,11 @@ in {
     enable = true;
     enableZshIntegration = true;
     options = [ "--cmd" "cd" ];
+  };
+
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
   };
 
   programs.kitty = {
@@ -486,7 +489,7 @@ in {
         {
           name = "cpp-devtools";
           publisher = "ms-vscode";
-          version = "0.6.18";
+          version = "0.9.3";
           sha256 = "sha256-5eq0m1jOyYzN8JCJWHWQFdkt1OzvBcO9P7cQ5dY7DoA=";
         }
         {
