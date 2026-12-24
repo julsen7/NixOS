@@ -853,6 +853,7 @@ in {
     thc-hydra
     # skipfish
     foremost
+    rpi-imager
 
     hyprshot
     pulseaudio
